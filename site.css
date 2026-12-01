@@ -184,6 +184,8 @@ section{padding:90px 0}
 .fil span{margin:0 6px;opacity:.6}
 .page-titre{padding:10px 0 34px}
 .page-titre .chapeau{font-size:19px;color:var(--doux);max-width:760px}
+.cadre.etroit.texte{padding-top:36px;padding-bottom:20px}
+.fil+.page-titre,.texte .fil{margin-top:0}
 .texte h2{font-size:26px;margin-top:1.6em;color:var(--vert)}
 .texte h3{margin-top:1.2em}
 .texte ul{padding-left:22px}

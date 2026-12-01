@@ -1,0 +1,51 @@
+# Robot du site Mon Potager en poche (gratuit, GitHub Actions)
+# - chaque lundi : refait la page « Au potager cette semaine »
+# - le 1er de chaque mois : met à jour l'accueil (« Que planter en … ») et le plan du site
+# - après chaque mise à jour : prévient les moteurs de recherche compatibles IndexNow (Bing…) des pages modifiées
+# Google lit de son côté le plan du site (sitemap.xml), dont les dates suivent les vraies modifications.
+name: Robot du site
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # lundi vers 4 h 17 (heure de Paris en hiver)
+    - cron: "23 3 1 * *"   # 1er du mois vers 4 h 23
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: robot-du-site
+  cancel-in-progress: false
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refaire les pages
+        env:
+          CHANGEMENTS: ${{ runner.temp }}/changements.txt
+        run: node _outils/construire.js
+      - name: Enregistrer et publier
+        id: publier
+        run: |
+          git config user.name "Robot Mon Potager en poche"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien de nouveau."; echo "change=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Robot : mise à jour des conseils ($(date +%Y-%m-%d))"
+          git push
+          echo "change=oui" >> "$GITHUB_OUTPUT"
+      - name: Prévenir les moteurs de recherche (IndexNow)
+        if: steps.publier.outputs.change == 'oui'
+        env:
+          CHANGEMENTS: ${{ runner.temp }}/changements.txt
+          CLE: 7c9f304a550ba3be2c1be431809ecf20
+          HOTE: monpotagerenpoche.app
+        run: |
+          [ -s "$CHANGEMENTS" ] || { echo "Aucune page à signaler."; exit 0; }
+          # on laisse à GitHub Pages le temps de publier, puis on vérifie que le site répond sur son domaine
+          for i in 1 2 3 4 5 6; do sleep 30; curl -sf "https://$HOTE/$CLE.txt" >/dev/null && break; done
+          curl -sf "https://$HOTE/$CLE.txt" >/dev/null || { echo "Le domaine ne répond pas encore : rien envoyé."; exit 0; }
+          node -e 'const fs=require("fs");const u=fs.readFileSync(process.env.CHANGEMENTS,"utf8").trim().split("\n").filter(Boolean);fs.writeFileSync("indexnow.json",JSON.stringify({host:process.env.HOTE,key:process.env.CLE,keyLocation:"https://"+process.env.HOTE+"/"+process.env.CLE+".txt",urlList:u}));console.log(u.join("\n"))'
+          curl -s -o /dev/null -w "Réponse IndexNow : %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data @indexnow.json || true

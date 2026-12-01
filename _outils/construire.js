@@ -4,21 +4,38 @@
      avec la même lecture des périodes que l'appli (fonction moisDe de web/src/template.html).
    - Les pages confidentialite.html et conditions.html gardent leur texte : seul l'habillage change. */
 const fs = require('fs'), path = require('path');
-const APP = path.resolve(process.argv[2] || '../mon-potager-en-poche');
+const APP = process.argv[2] ? path.resolve(process.argv[2]) : null;  // sans argument : copie des données gardée dans _outils/donnees (utilisée par le robot)
 const SITE = path.resolve(__dirname, '..');
 const URL_SITE = 'https://monpotagerenpoche.app';
 const PLAY = 'https://play.google.com/store/apps/details?id=fr.monpotagerenpoche.app&hl=fr&referrer=utm_source%3Dsite';
 const MAIL = 'monpotagerenpoche.app@gmail.com';
-const MAJ = new Date().toISOString().slice(0, 10);
+const crypto = require('crypto');
+const AUJ = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));  // date du jour à Paris
+const MAJ = AUJ.getFullYear() + '-' + String(AUJ.getMonth() + 1).padStart(2, '0') + '-' + String(AUJ.getDate()).padStart(2, '0');
+const MOIS_AUJ = AUJ.getMonth() + 1;
+const ETAT_F = path.join(__dirname, 'donnees', 'etat.json');
+let ETAT = {}; try { ETAT = JSON.parse(fs.readFileSync(ETAT_F, 'utf8')); } catch (e) {}
+const CHANGEES = [];
+/* Coordonnées de l'éditeur pour les mentions légales (laisser vide pour ne pas les afficher) */
+const ADRESSE = '';
+const TELEPHONE = '';
 
 /* ---------- Données de l'appli ---------- */
-const tpl = fs.readFileSync(path.join(APP, 'web', 'src', 'template.html'), 'utf8');
-const extrait = (debut, fin) => { const i = tpl.indexOf(debut); return tpl.slice(i, tpl.indexOf(fin, i) + fin.length); };
+const DONNEES = path.join(__dirname, 'donnees'); fs.mkdirSync(DONNEES, { recursive: true });
+if (APP) {  // on reprend les données de l'appli et on en garde une copie pour le robot
+  const tpl = fs.readFileSync(path.join(APP, 'web', 'src', 'template.html'), 'utf8');
+  const extrait = (debut, fin) => { const i = tpl.indexOf(debut); if (i < 0) throw new Error('Introuvable dans l\'appli : ' + debut); return tpl.slice(i, tpl.indexOf(fin, i) + fin.length); };
+  const code = ['/* Extraits de web/src/template.html (appli Mon Potager en poche) : lecture des périodes, comme dans l\'appli. */',
+    extrait('const JETONS', ']];').replace('const JETONS', 'var JETONS'),
+    extrait('function moisDe(txt){', '\n  return s;\n}'),
+    extrait('function jourDebut(txt, m){', '\n  return 1;\n}'),
+    extrait('const COURANTES = [', '];').replace('const COURANTES', 'var COURANTES')].join('\n');
+  fs.writeFileSync(path.join(DONNEES, 'appli-extraits.js'), code + '\n');
+  fs.copyFileSync(path.join(APP, 'web', 'data', 'plantes.json'), path.join(DONNEES, 'plantes.json'));
+}
 const E = undefined; // lecture « climat moyen » (Centre et Ouest), comme l'appli sans région choisie
-eval(extrait('const JETONS', ']];').replace('const JETONS', 'var JETONS'));
-eval(extrait('function moisDe(txt){', '\n  return s;\n}'));
-eval(extrait('const COURANTES = [', '];').replace('const COURANTES', 'var COURANTES'));
-const brut = JSON.parse(fs.readFileSync(path.join(APP, 'web', 'data', 'plantes.json'), 'utf8'));
+eval(fs.readFileSync(path.join(DONNEES, 'appli-extraits.js'), 'utf8'));
+const brut = JSON.parse(fs.readFileSync(path.join(DONNEES, 'plantes.json'), 'utf8'));
 const PLANTES = brut.rows.map(r => Object.fromEntries(brut.cols.map((c, i) => [c, r[i]])));
 const rang = p => { const i = COURANTES.indexOf(p.Nom); return i < 0 ? 999 : i; };
 PLANTES.forEach((p, i) => p._ordre = i);
@@ -49,7 +66,8 @@ const pied = () => `<footer class="pied"><div class="cadre">
 <p>Le potager en relief, dans votre poche. Une appli Android pour dessiner son potager, suivre chaque plante et faire les bons gestes au bon moment.</p>
 <p>Une question ? <a href="mailto:${MAIL}">${MAIL}</a></p></div>
 <div><h3>Conseils</h3><ul>
-<li><a data-ce-mois href="/conseils/${slugMois(new Date().getMonth() + 1)}/">Que planter en ${MOIS[new Date().getMonth()]}</a></li>
+<li><a data-ce-mois href="/conseils/${slugMois(MOIS_AUJ)}/">Que planter en ${MOIS[MOIS_AUJ - 1]}</a></li>
+<li><a href="/conseils/au-potager-cette-semaine/">Au potager cette semaine</a></li>
 <li><a href="/conseils/bons-et-mauvais-voisins/">Bons et mauvais voisins</a></li>
 <li><a href="/conseils/">Tous les conseils</a></li></ul></div>
 <div><h3>Informations</h3><ul>
@@ -92,7 +110,7 @@ function page({ chemin, titre, description, actif, corps, jsonld = [], image = '
 <link rel="apple-touch-icon" href="/img/icone-180.png">
 <link rel="preload" href="/polices/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/polices/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=${MAJ}">
+<link rel="stylesheet" href="/site.css?v=${VCSS}">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>
@@ -107,8 +125,20 @@ ${SCRIPT}
 </html>
 `;
 }
-const ecrire = (rel, txt) => { const f = path.join(SITE, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); PAGES.push(rel); };
+/* Chaque page garde sa date de dernière modification réelle (pour le plan du site et pour Google) :
+   elle ne change que si le contenu de la page change. */
+const ecrire = (rel, txt) => {
+  const h = crypto.createHash('md5').update(txt).digest('hex');
+  const avant = ETAT[rel];
+  const lastmod = avant && avant.h === h ? avant.d : MAJ;
+  if (!avant || avant.h !== h) CHANGEES.push(rel);
+  ETAT[rel] = { h, d: lastmod };
+  const f = path.join(SITE, rel); fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, txt.replace(/__MODIF__/g, lastmod).replace(/__MODIF_FR__/g, new Date(lastmod + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ')));
+  PAGES.push(rel);
+};
 const PAGES = [];
+const VCSS = crypto.createHash('md5').update(fs.readFileSync(path.join(SITE, 'site.css'))).digest('hex').slice(0, 8);
 const ORGA = { '@type': 'Organization', '@id': URL_SITE + '/#editeur', name: 'Mon Potager en poche', url: URL_SITE + '/', logo: URL_SITE + '/img/icone-512.png', email: MAIL };
 const fil = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: URL_SITE + u })) });
 const filHtml = items => `<nav class="fil" aria-label="Fil d'Ariane">${items.map(([n, u], i) => i < items.length - 1 ? `<a href="${u}">${esc(n)}</a><span>›</span>` : `<span aria-current="page">${esc(n)}</span>`).join('')}</nav>`;
@@ -200,8 +230,8 @@ ${[['printemps', 'Printemps'], ['ete', 'Été'], ['automne', 'Automne'], ['hiver
 <section aria-labelledby="titre-mois"><div class="cadre">
 <div class="bandeau-mois apparait">
 <div><span class="surtitre">Conseils du jardinier</span><h2 id="titre-mois">Que planter ce mois-ci ?</h2><p class="muted" style="font-size:17px">Pour chaque mois, ce qu'on peut semer, planter et récolter au potager, tiré de l'encyclopédie de l'appli.</p>
-<a class="btn" data-ce-mois href="/conseils/${slugMois(new Date().getMonth() + 1)}/">Que planter en ${MOIS[new Date().getMonth()]}</a></div>
-<div class="liste-mois">${MOIS.map((m, i) => `<a href="/conseils/${slugMois(i + 1)}/" data-mois="${i + 1}" data-nom="${m}">${m[0].toUpperCase() + m.slice(1)}</a>`).join('')}<a href="/conseils/bons-et-mauvais-voisins/">Bons et mauvais voisins</a></div>
+<a class="btn" data-ce-mois href="/conseils/${slugMois(MOIS_AUJ)}/">Que planter en ${MOIS[MOIS_AUJ - 1]}</a></div>
+<div class="liste-mois"><a href="/conseils/au-potager-cette-semaine/">Cette semaine</a>${MOIS.map((m, i) => `<a href="/conseils/${slugMois(i + 1)}/" data-mois="${i + 1}" data-nom="${m}">${m[0].toUpperCase() + m.slice(1)}</a>`).join('')}<a href="/conseils/bons-et-mauvais-voisins/">Bons et mauvais voisins</a></div>
 </div>
 </div></section>
 
@@ -270,10 +300,10 @@ ${filHtml(ariane)}
 ${blocs.map(blocHtml).join('\n')}
 ${encartAppli('Tout ça, dans votre poche', `L'appli vous rappelle le bon moment pour semer, planter et récolter, selon votre région et ce que vous avez déjà dans votre potager.`)}
 <nav class="mois-nav" aria-label="Autres mois"><a class="btn ligne" href="/conseils/${slugMois(prec)}/">← Que planter en ${MOIS[prec - 1]}</a><a class="btn ligne" href="/conseils/${slugMois(suiv)}/">Que planter en ${MOIS[suiv - 1]} →</a></nav>
-<p class="muted" style="margin-top:28px">Source : encyclopédie de l'appli Mon Potager en poche (${NB} fiches), mise à jour le ${new Date(MAJ).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}. Dates données à titre indicatif : le climat, le sol, l'exposition et les variétés les font varier.</p>
+<p class="muted" style="margin-top:28px">Source : encyclopédie de l'appli Mon Potager en poche (${NB} fiches), page mise à jour le __MODIF_FR__. Dates données à titre indicatif : le climat, le sol, l'exposition et les variétés les font varier.</p>
 </div>`;
   ecrire(`conseils/${slugMois(m)}/index.html`, page({ chemin, actif: 'conseils', titre, description: `En ${nomM}, que semer à l'abri, semer en pleine terre, planter et récolter au potager ? La liste complète des légumes, aromates, fleurs et fruitiers ${deMois(m)}.`, corps, typeOg: 'article',
-    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: titre, inLanguage: 'fr-FR', dateModified: MAJ, author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin, image: URL_SITE + '/img/partage.png' }] }));
+    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: titre, inLanguage: 'fr-FR', dateModified: '__MODIF__', author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin, image: URL_SITE + '/img/partage.png' }] }));
   return { m, nomM, nbSemPlant, nbRec };
 }
 
@@ -295,16 +325,67 @@ ${encartAppli('L\'appli vous prévient toute seule', 'Placez vos plantes dans vo
 <p class="muted" style="margin-top:28px">Source : encyclopédie de l'appli Mon Potager en poche. Conseils donnés à titre indicatif.</p>
 </div>`;
   ecrire('conseils/bons-et-mauvais-voisins/index.html', page({ chemin, actif: 'conseils', titre: 'Bons et mauvais voisins au potager : le tableau des associations', description: `Quelles plantes cultiver côte à côte au potager, et lesquelles éloigner ? Le tableau des bons et mauvais voisins de ${liste.length} légumes et aromates.`, corps, typeOg: 'article',
-    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: 'Bons et mauvais voisins au potager', inLanguage: 'fr-FR', dateModified: MAJ, author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin }] }));
+    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: 'Bons et mauvais voisins au potager', inLanguage: 'fr-FR', dateModified: '__MODIF__', author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin }] }));
 }
 
-function conseils(stats) {
+
+/* ---------- Conseils : au potager cette semaine (refaite chaque lundi par le robot) ---------- */
+// Comme dans l'appli (climat moyen) : une période « Mi-mai » commence le 15, « Fin mai » le 25, sinon le 1er du mois.
+const dansPeriode = (txt, d) => { const ok = moisDe(txt); const m = d.getMonth() + 1; return ok.has(m) && d.getDate() >= jourDebut(txt, m); };
+const plusJours = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dateFr = (d, an) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(an ? { year: 'numeric' } : {}) }).replace(/^1 /, '1er ');
+function semaine() {
+  const lundi = plusJours(AUJ, -((AUJ.getDay() + 6) % 7)); lundi.setHours(12, 0, 0, 0);
+  // Les jours qui restent dans la semaine (tous, quand le robot passe le lundi)
+  const auj = new Date(AUJ); auj.setHours(12, 0, 0, 0);
+  const jours = [...Array(7)].map((_, i) => plusJours(lundi, i)).filter(j => j.getTime() >= auj.getTime() - 3600e3);
+  const avant = plusJours(jours[0], -1), apres = plusJours(lundi, 7);
+  const actif = (p, c) => jours.some(j => dansPeriode(p[c], j));
+  const nouveau = [], derniere = [];
+  const champs = RUBRIQUES.slice(0, 3);
+  for (const [c, id, ico, titre] of champs) for (const p of PLANTES) {
+    if (!actif(p, c)) continue;
+    if (!dansPeriode(p[c], avant)) nouveau.push([p, c, titre]);
+    if (!dansPeriode(p[c], apres)) derniere.push([p, c, titre]);
+  }
+  const tri = (a, b) => triCourantes(a[0], b[0]);
+  nouveau.sort(tri); derniere.sort(tri);
+  const listes = champs.map(([c, id, ico, titre]) => [ico, titre, PLANTES.filter(p => actif(p, c)).sort(triCourantes)]);
+  const recolte = PLANTES.filter(p => actif(p, 'Récolte')).sort(triCourantes);
+  const verbe = { "Semis à l'abri": 'à semer à l\'abri', 'Semis en place': 'à semer en pleine terre', 'Plantation': 'à planter' };
+  const carteS = ([p, c]) => `<article class="plante"><h3>${esc(p.Nom)}</h3><div class="periode">${verbe[c]} : ${esc(p[c])}</div><p class="infos">${esc([p['Catégorie'], p['Exposition']].filter(ok).join(' · '))}</p>${(p['Catégorie'] === 'Légume' || p['Catégorie'] === 'Aromate') && ok(p.Astuce) ? `<p class="astuce">💡 ${esc(p.Astuce)}</p>` : ''}</article>`;
+  const debut = dateFr(lundi), fin = dateFr(plusJours(lundi, 6), true);
+  const chemin = '/conseils/au-potager-cette-semaine/';
+  const ariane = [['Accueil', '/'], ['Conseils', '/conseils/'], ['Au potager cette semaine', chemin]];
+  const corps = `<div class="cadre">
+${filHtml(ariane)}
+<header class="page-titre"><span class="surtitre">Semaine du ${debut} au ${fin}</span><h1>Au potager cette semaine</h1>
+<p class="chapeau">Ce qui commence, ce qui se termine et tout ce qu'on peut semer, planter et récolter au potager du ${debut} au ${fin}. Cette page change chaque lundi, d'après l'encyclopédie de l'appli Mon Potager en poche.</p></header>
+<div class="encadre"><b>Selon votre région.</b> Dates pour un climat moyen (Centre et Ouest de la France). Au printemps, comptez environ 15 jours de retard dans le Nord et l'Est, près d'un mois en montagne, et environ 15 jours d'avance dans le Sud ; à l'automne, c'est l'inverse.</div>
+<section class="rubrique" aria-labelledby="t-nouveau"><h2 id="t-nouveau"><span class="ico" aria-hidden="true">🌱</span>Ça commence cette semaine</h2>
+${nouveau.length ? `<div class="grille">${nouveau.map(carteS).join('')}</div>` : '<p>Pas de nouvelle période de semis ou de plantation qui s\'ouvre cette semaine : c\'est le moment de continuer ce qui est en cours.</p>'}</section>
+<section class="rubrique" aria-labelledby="t-fin"><h2 id="t-fin"><span class="ico" aria-hidden="true">⏳</span>Dernière semaine pour…</h2>
+${derniere.length ? `<div class="grille">${derniere.map(carteS).join('')}</div>` : '<p>Aucune période de semis ou de plantation ne se termine cette semaine.</p>'}</section>
+${listes.map(([ico, titre, l]) => l.length ? `<section class="rubrique"><h2><span class="ico" aria-hidden="true">${ico}</span>${titre} cette semaine <small class="muted">(${l.length})</small></h2><div class="puces">${l.map(p => `<span>${esc(p.Nom)}</span>`).join('')}</div></section>` : '').join('\n')}
+${recolte.length ? `<section class="rubrique"><h2><span class="ico" aria-hidden="true">🧺</span>À récolter cette semaine <small class="muted">(${recolte.length})</small></h2><div class="puces">${recolte.map(p => `<span>${esc(p.Nom)}</span>`).join('')}</div></section>` : ''}
+${encartAppli('Votre semaine, faite pour votre potager', 'L\'appli fait ce tri pour les plantes de votre potager, selon votre région, et vous le rappelle chaque matin.')}
+<nav class="mois-nav" aria-label="Plus de conseils"><a class="btn ligne" href="/conseils/${slugMois(MOIS_AUJ)}/">Tout le mois ${deMois(MOIS_AUJ)}</a><a class="btn ligne" href="/conseils/bons-et-mauvais-voisins/">Bons et mauvais voisins</a></nav>
+<p class="muted" style="margin-top:28px">Source : encyclopédie de l'appli Mon Potager en poche (${NB} fiches). Dates données à titre indicatif : le climat, le sol, l'exposition et les variétés les font varier.</p>
+</div>`;
+  ecrire('conseils/au-potager-cette-semaine/index.html', page({ chemin, actif: 'conseils', titre: `Au potager cette semaine (du ${debut} au ${fin})`, description: `Que semer, planter et récolter au potager cette semaine, du ${debut} au ${fin} : ce qui commence, ce qui se termine et la liste complète.`, corps, typeOg: 'article',
+    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: 'Au potager cette semaine', inLanguage: 'fr-FR', dateModified: '__MODIF__', author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin }] }));
+  return { debut, fin, nb: nouveau.length };
+}
+
+function conseils(stats, sem) {
   const chemin = '/conseils/';
   const ariane = [['Accueil', '/'], ['Conseils', chemin]];
   const corps = `<div class="cadre">
 ${filHtml(ariane)}
 <header class="page-titre"><span class="surtitre">Conseils du jardinier</span><h1>Conseils pour le potager, mois par mois</h1><p class="chapeau">Que semer, planter et récolter chaque mois, et quelles plantes cultiver côte à côte. Tous ces conseils viennent de l'encyclopédie de l'appli Mon Potager en poche (${NB} plantes).</p></header>
-<h2>Que planter ce mois-ci ?</h2>
+<h2>Cette semaine</h2>
+<div class="cartes-conseils"><a href="/conseils/au-potager-cette-semaine/" class="maintenant"><b>Au potager cette semaine</b><span>Du ${sem.debut} au ${sem.fin} : ce qui commence, ce qui se termine</span></a></div>
+<h2 style="margin-top:56px">Que planter ce mois-ci ?</h2>
 <div class="cartes-conseils">${stats.map(s => `<a href="/conseils/${slugMois(s.m)}/" data-mois="${s.m}" data-nom="${s.nomM}"><b>${s.nomM[0].toUpperCase() + s.nomM.slice(1)}</b><span>${s.nbSemPlant} à semer ou planter · ${s.nbRec} à récolter</span></a>`).join('')}</div>
 <h2 style="margin-top:56px">Les associations</h2>
 <div class="cartes-conseils"><a href="/conseils/bons-et-mauvais-voisins/"><b>Bons et mauvais voisins</b><span>Le tableau des associations de légumes et d'aromates</span></a></div>
@@ -316,7 +397,7 @@ ${encartAppli('Des conseils au bon moment', 'Dans l\'appli, ces conseils s\'adap
 /* ---------- Pages légales ---------- */
 function habiller(fichier, titre, description) {
   let t = fs.readFileSync(path.join(SITE, fichier), 'utf8');
-  if (t.includes('class="texte"')) t = t.slice(t.indexOf('<div class="cadre etroit texte">'), t.indexOf('</main>')).replace(/^<div class="cadre etroit texte">\n?/, '').replace(/<\/div>\s*$/, '');
+  if (t.includes('class="cadre etroit texte"')) t = t.slice(t.indexOf('<div class="cadre etroit texte">'), t.indexOf('</main>')).replace(/^<div class="cadre etroit texte">\n?/, '').replace(/<\/div>\s*$/, '');
   else {
     t = t.slice(t.indexOf('</header>') + 9, t.lastIndexOf('<p class="muted"><a href="index.html">'));
     t = t.replace(/href="index\.html"/g, 'href="/"').replace(/href="(confidentialite|conditions)\.html"/g, 'href="/$1.html"');
@@ -327,13 +408,14 @@ function habiller(fichier, titre, description) {
 function mentions() {
   const corps = `<div class="cadre etroit texte">
 <h1>Mentions légales</h1>
-<p class="muted">Dernière mise à jour : ${new Date(MAJ).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+<p class="muted">Dernière mise à jour : __MODIF_FR__</p>
 <h2>Éditeur du site</h2>
-<p>Le site monpotagerenpoche.app et l'application Mon Potager en poche sont édités par <b>Romain BOUCHER</b>, entrepreneur individuel (micro-entreprise), en France.<br>SIRET : 999 739 048 00018<br>
-<!-- ADRESSE_TELEPHONE -->Contact : <a href="mailto:${MAIL}">${MAIL}</a></p>
+<p>Le site monpotagerenpoche.app et l'application Mon Potager en poche sont édités par <b>Romain BOUCHER, entrepreneur individuel (EI)</b>, sous le régime de la micro-entreprise, en France.<br>
+Immatriculation au registre national des entreprises (RNE) : SIREN 999 739 048 · SIRET 999 739 048 00018<br>
+${ADRESSE ? `Adresse : ${esc(ADRESSE)}<br>\n` : ''}${TELEPHONE ? `Téléphone : ${esc(TELEPHONE)}<br>\n` : ''}E-mail : <a href="mailto:${MAIL}">${MAIL}</a></p>
 <p>Directeur de la publication : Romain BOUCHER.</p>
 <h2>Hébergement</h2>
-<p>Ce site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://github.com" rel="noopener">github.com</a>).</p>
+<p>Ce site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. Site : <a href="https://pages.github.com" rel="noopener">pages.github.com</a>.</p>
 <h2>Données personnelles et cookies</h2>
 <p>Ce site ne dépose aucun cookie, n'affiche aucune publicité et n'utilise aucun outil de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même. Comme pour toute page web, l'hébergeur reçoit techniquement l'adresse IP des visiteurs pour afficher les pages.</p>
 <p>Le traitement des données dans l'application est décrit dans la <a href="/confidentialite.html">politique de confidentialité</a>.</p>
@@ -356,12 +438,16 @@ function page404() {
 /* ---------- Fabrication ---------- */
 accueil();
 const stats = []; for (let m = 1; m <= 12; m++) stats.push(mois(m));
-voisins(); conseils(stats); mentions(); page404();
+voisins(); const sem = semaine(); conseils(stats, sem); mentions(); page404();
 habiller('confidentialite.html', 'Politique de confidentialité – Mon Potager en poche', 'Comment l\'appli Mon Potager en poche traite vos données : sans compte, votre potager reste sur votre téléphone.');
 habiller('conditions.html', 'Conditions d\'utilisation – Mon Potager en poche', 'Conditions d\'utilisation de l\'appli Mon Potager en poche et de son option Premium.');
 const prio = r => r === 'index.html' ? '1.0' : r.startsWith('conseils/') ? '0.8' : '0.3';
 const urlDe = r => URL_SITE + '/' + r.replace(/index\.html$/, '');
-fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(r => `  <url><loc>${urlDe(r)}</loc><lastmod>${MAJ}</lastmod><priority>${prio(r)}</priority></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(r => `  <url><loc>${urlDe(r)}</loc><lastmod>${ETAT[r].d}</lastmod><priority>${prio(r)}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITE}/sitemap.xml\n`);
-console.log(PAGES.length, 'pages :', PAGES.join(', '));
+for (const r of Object.keys(ETAT)) if (!PAGES.includes(r)) delete ETAT[r];
+fs.writeFileSync(ETAT_F, JSON.stringify(ETAT, null, 1) + '\n');
+// Pages modifiées (adresses complètes), pour prévenir les moteurs de recherche (IndexNow)
+if (process.env.CHANGEMENTS) fs.writeFileSync(process.env.CHANGEMENTS, CHANGEES.map(urlDe).join('\n') + (CHANGEES.length ? '\n' : ''));
+console.log(PAGES.length, 'pages,', CHANGEES.length, 'modifiées :', CHANGEES.join(', ') || 'aucune');
 console.log(stats.map(s => `${s.nomM}: ${s.nbSemPlant} sem/plant, ${s.nbRec} réc`).join(' | '));
