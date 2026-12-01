@@ -419,7 +419,7 @@ function plante(p) {
   const cal = CHAMPS_CAL.filter(([c]) => ok(p[c]));
   // mois où l'on peut semer ou planter : liens vers les pages « Que planter en … »
   const moisAction = [...new Set(CHAMPS_CAL.slice(0, 3).flatMap(([c]) => [...moisDe(p[c])]))].sort((a, b) => a - b);
-  const resumeCal = cal.map(([c]) => `${minus(c === 'Récolte' ? 'récolte' : c)} ${minus(p[c])}`).join(', ');
+  const resumeCal = cal.map(([c]) => `${c === 'Récolte' ? 'récolte' : minus(c)} : ${p[c]}`).join(' ; ');
   const chap = `${nom} (${minus(cat)}, famille des ${p.Famille}) : ${minus(p['Difficulté'])} à cultiver, ${minus(p.Cycle)}, ${minus(p.Exposition)}.${resumeCal ? ` Au potager : ${resumeCal}.` : ''}`;
   const famille = PLANTES.filter(x => x.Famille === p.Famille && x.Nom !== nom).sort(triCourantes).slice(0, 10);
   const memeCat = PLANTES.filter(x => x['Catégorie'] === cat && x.Nom !== nom && x.Famille !== p.Famille).sort(triCourantes).slice(0, 8);
@@ -455,7 +455,8 @@ ${famille.length ? `<section class="rubrique"><h2>Même famille : ${esc(p.Famill
 ${memeCat.length ? `<section class="rubrique"><h2>Autres ${esc(minus(catPl))}</h2><div class="puces">${memeCat.map(x => `<span>${nomLie(x.Nom)}</span>`).join('')}</div><p><a href="/plantes/#${slug(catPl)}">Toutes les ${esc(minus(catPl))}</a></p></section>` : ''}
 <p class="muted" style="margin-top:28px">Source : fiche « ${esc(nom)} » de l'encyclopédie de l'appli Mon Potager en poche. Conseils donnés à titre indicatif : le climat, le sol, l'exposition et les variétés les font varier.</p>
 </div>`;
-  const desc = `${nom} au potager : ${resumeCal || 'culture'}. Exposition, arrosage, sol, bons et mauvais voisins, ennemis et astuces.`;
+  const resumeDesc = cal.map(([c]) => `${c === 'Récolte' ? 'récolte' : minus(c)} ${p[c]}`).join(', ');
+  const desc = `${nom} au potager : ${resumeDesc || 'culture'}. Exposition, arrosage, sol, bons et mauvais voisins, ennemis et astuces.`;
   ecrire(`plantes/${slug(nom)}/index.html`, page({ chemin, actif: 'plantes', titre: `${nom} : semis, plantation, récolte et voisins | Mon Potager en poche`, description: desc.length > 158 ? desc.slice(0, 155).replace(/[ ,.;:]+\S*$/, '') + '…' : desc, corps, typeOg: 'article', image: `/img/plantes/${slug(nom)}.webp`,
     jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: `${nom} : semis, plantation, récolte et voisins`, inLanguage: 'fr-FR', dateModified: '__MODIF__', author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin, image: `${URL_SITE}/img/plantes/${slug(nom)}.webp`, about: { '@type': 'Thing', name: nom } }] }));
 }
