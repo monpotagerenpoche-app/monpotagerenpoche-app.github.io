@@ -17,8 +17,8 @@ const ETAT_F = path.join(__dirname, 'donnees', 'etat.json');
 let ETAT = {}; try { ETAT = JSON.parse(fs.readFileSync(ETAT_F, 'utf8')); } catch (e) {}
 const CHANGEES = [];
 /* Coordonnées de l'éditeur pour les mentions légales (laisser vide pour ne pas les afficher) */
-const ADRESSE = '';
-const TELEPHONE = '';
+const ADRESSE = '26 rue la Beurron, 78790 Arnouville-lès-Mantes';
+const TELEPHONE = '06 76 98 27 19';
 
 /* ---------- Données de l'appli ---------- */
 const DONNEES = path.join(__dirname, 'donnees'); fs.mkdirSync(DONNEES, { recursive: true });
