@@ -1,0 +1,836 @@
+{
+"Tomate": {
+"a": "D'abord mangée en Provence",
+"b": "Source de vitamine C",
+"r": "Sauces, jus, coulis"
+},
+"Tomate cerise": {
+"b": "Source de vitamine C",
+"r": "En apéritif, en salade, rôtie"
+},
+"Courgette": {
+"a": "Courge cultivée dès le XIXᵉ s.",
+"b": "Source de vitamine C",
+"r": "Râpée, farcie, gratin, ratatouille"
+},
+"Concombre": {
+"a": "Culture ordonnée par Charlemagne",
+"b": "Très riche en eau (plus de 95 %)",
+"r": "Salade, tzatziki, gaspacho"
+},
+"Cornichon": {
+"r": "Au vinaigre ou lacto-fermenté"
+},
+"Aubergine": {
+"b": "Contient des fibres et du potassium",
+"r": "Grillée, farcie, ratatouille, caviar"
+},
+"Poivron": {
+"b": "Riche en vitamine C (rouge, cuit)",
+"r": "Gaspacho, farci, mariné"
+},
+"Piment": {
+"r": "Base des cuisines tropicales"
+},
+"Potimarron": {
+"b": "Riche en vitamine A",
+"r": "Velouté, gratin, purée, gâteau"
+},
+"Courge butternut": {
+"r": "Soupe, gratin, au four, gâteau"
+},
+"Melon": {
+"a": "Répandu dans le Midi fin XVIᵉ s.",
+"b": "Riche en provitamine A",
+"r": "Nature, en salade de fruits"
+},
+"Haricot vert nain": {
+"b": "Source de fibres et B9 (cuit)",
+"r": "Cuit : sauté à l'ail, salade, soupe"
+},
+"Haricot à rames": {
+"a": "En France au XVIᵉ s.",
+"b": "Source de fibres et B9 (cuit)",
+"r": "Cuit : sauté à l'ail, salade, soupe"
+},
+"Petit pois": {
+"a": "Implanté en France au XVIIᵉ s.",
+"b": "Source de fibres et B9 (cuit)",
+"r": "Viandes, poissons, risottos"
+},
+"Fève": {
+"b": "Source de vitamine B9 (cuite)",
+"r": "Soupe, purée, plat mijoté, salade"
+},
+"Carotte": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Riche en provitamine A",
+"r": "Râpée, rôtie, purée, soupe"
+},
+"Radis": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Source de vitamines B9 et C",
+"r": "Croque au sel, salade, pickles"
+},
+"Navet": {
+"b": "Source de vitamine C (cru)",
+"r": "Salade, purée, gratin, soupe, ragoût"
+},
+"Betterave": {
+"b": "Riche en B9, source de potassium",
+"r": "Râpée en salade, rôtie, soupe, purée"
+},
+"Panais": {
+"a": "Cité au Moyen Âge (De Villis)",
+"b": "Riche en vitamine K1",
+"r": "Purée, soupe, gratin, rôti"
+},
+"Pomme de terre": {
+"a": "Vers 1600, à table sous Louis XVI",
+"b": "Source de potassium et B6",
+"r": "Purée, frites, gratin, gnocchis"
+},
+"Oignon": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Contient fibres et potassium",
+"r": "Condiment, plats mijotés"
+},
+"Échalote": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Contient du cuivre et du potassium",
+"r": "Vinaigrette, tarte, plats cuisinés"
+},
+"Ail": {
+"a": "Déjà apprécié des Gaulois",
+"b": "Contient de la vitamine B6",
+"r": "Vinaigrette, sauces, plats cuits"
+},
+"Poireau": {
+"b": "Riche en vitamines K1 et B9",
+"r": "Soupe, quiche, viandes, poissons"
+},
+"Laitue": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Riche en provitamine A et K1",
+"r": "En salade, braisée, en soupe"
+},
+"Mâche": {
+"b": "Riche en vitamine A",
+"r": "Nature, en vinaigrette"
+},
+"Roquette": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Salade, mesclun, pâtes"
+},
+"Épinard": {
+"a": "Au Moyen Âge (Croisés ou Espagne)",
+"b": "Riche en vitamines A, B9, K1",
+"r": "Salade, quiche, soupe, gratin"
+},
+"Blette": {
+"a": "Mangée depuis plusieurs siècles",
+"b": "Source de potassium",
+"r": "Salade, poêlée, gratin, soupe"
+},
+"Chou pommé": {
+"a": "Culture développée au Moyen Âge",
+"b": "Riche en vitamines C et K1 (cru)",
+"r": "Salade, potée"
+},
+"Chou-fleur": {
+"a": "Noté en 1600 par Olivier de Serres",
+"b": "Source de vitamines B9 et C (cuit)",
+"r": "Rôti, gratin, velouté, purée"
+},
+"Brocoli": {
+"b": "Riche en vitamines B9 et K1",
+"r": "Purée, gratin, galette, salade"
+},
+"Chou de Bruxelles": {
+"a": "Introduit en France en 1815",
+"b": "Riche en vitamines K1 et C",
+"r": "Poêlée, soupe, tarte, gratin"
+},
+"Chou kale": {
+"r": "Braisé, avec pommes de terre"
+},
+"Céleri-branche": {
+"a": "Attesté en France au XVIIᵉ s.",
+"b": "Contient du potassium",
+"r": "Cru en bâtonnets, en salade"
+},
+"Céleri-rave": {
+"a": "Sans doute d'Italie (Renaissance)",
+"b": "Source de potassium et B9 (cru)",
+"r": "Râpé en salade, purée, velouté"
+},
+"Fenouil": {
+"a": "Potagers royaux, sous Henri IV",
+"b": "Riche en vitamine K1",
+"r": "Salade, gratin, soupe, poêlée"
+},
+"Maïs doux": {
+"r": "Frais, grillé, en salade, en soupe"
+},
+"Artichaut": {
+"b": "Source de fibres et B9 (cuit)",
+"r": "Vinaigrette, en accompagnement"
+},
+"Asperge": {
+"a": "Potagère en France depuis le XVᵉ s.",
+"b": "Riche en B9 (verte, cuite)",
+"r": "En salade, grillée, sautée"
+},
+"Rhubarbe": {
+"r": "Tiges : tarte, confiture, compote"
+},
+"Topinambour": {
+"a": "Rapporté du Canada début XVIIᵉ s.",
+"b": "Source de potassium",
+"r": "Gratin, purée, velouté, rôti"
+},
+"Patate douce": {
+"b": "Riche en vitamine A (cuite)",
+"r": "Gratin, purée, soupe, rôtie, farcie"
+},
+"Radis noir": {
+"a": "Arrivé en France au XVIᵉ s.",
+"b": "Source de potassium",
+"r": "Râpé en salade, soupe, purée"
+},
+"Chicorée (scarole, frisée)": {
+"a": "En salade depuis l'Antiquité",
+"r": "En salade ou cuite"
+},
+"Oseille": {
+"b": "Riche en vitamine C",
+"r": "Soupe, sauce, omelette, quiche"
+},
+"Basilic": {
+"b": "Source de vitamine K1",
+"r": "Salades, sauces, pâtes"
+},
+"Persil": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Riche en vitamine K1",
+"r": "Salades, potages, sauces, taboulé"
+},
+"Ciboulette": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Source de vitamine K1",
+"r": "Omelette, sauce, salade"
+},
+"Coriandre": {
+"a": "Présente dès l'Antiquité (fouilles)",
+"b": "Source de vitamine K1",
+"r": "Plats salés, sucrés, cuisine d'Asie"
+},
+"Aneth": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Salades, poissons, fromages frais"
+},
+"Thym": {
+"r": "Bouquet garni, viandes, poissons"
+},
+"Romarin": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Plante mellifère",
+"r": "Cuisine méditerranéenne"
+},
+"Sauge": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Plante mellifère",
+"r": "Marinades, gibier"
+},
+"Menthe": {
+"r": "Plats salés et sucrés, boissons"
+},
+"Origan": {
+"b": "Mellifère, butiné par les abeilles",
+"r": "Cuisines grecque et italienne"
+},
+"Estragon": {
+"r": "Sauces béarnaise, gribiche, tartare"
+},
+"Laurier-sauce": {
+"r": "Bouquet garni, sauces"
+},
+"Cerfeuil": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Potages, salades, œufs, sauces"
+},
+"Mélisse": {
+"a": "Répandue à partir du XVIIᵉ s.",
+"b": "Plante mellifère"
+},
+"Sarriette": {
+"r": "Grillades, ragoûts, sauces"
+},
+"Verveine citronnelle": {
+"r": "Sauces, gâteaux, glaces, infusions"
+},
+"Capucine": {
+"r": "Feuilles et fleurs crues en salade"
+},
+"Souci (calendula)": {
+"r": "Fleurs en salade"
+},
+"Œillet d'Inde": {
+"a": "Introduit en France au XVIᵉ s."
+},
+"Cosmos": {
+"b": "Fleurs qui attirent les papillons"
+},
+"Tournesol": {
+"a": "En Languedoc début XVIIIᵉ s.",
+"b": "Bonne plante mellifère"
+},
+"Zinnia": {
+"b": "Attire les papillons"
+},
+"Phacélie (engrais vert)": {
+"b": "Mellifère, bon engrais vert"
+},
+"Lavande": {
+"a": "Culture en Provence au XIXᵉ s.",
+"b": "Très recherchée par les abeilles"
+},
+"Dahlia": {
+"a": "Introduit en France en 1802"
+},
+"Jonquille (narcisse)": {
+"a": "Commune dans presque toute la France"
+},
+"Pensée": {
+"r": "Fleurs pour bonifier une salade"
+},
+"Hortensia": {
+"a": "Décrit en France par Lamarck en 1789"
+},
+"Fraisier": {
+"a": "Fraise des bois, vers le XIVᵉ s.",
+"b": "Riche en vitamine C",
+"r": "Pâtisserie, confiture, coulis"
+},
+"Framboisier": {
+"a": "Cultivé depuis la fin du Moyen Âge",
+"b": "Source de vitamines C et B9",
+"r": "Salade, sauce, confiture, coulis"
+},
+"Groseillier": {
+"a": "Au jardin depuis le Moyen Âge",
+"b": "Riche en vitamine C",
+"r": "Coulis, confiture, sorbet, gâteau"
+},
+"Cassissier": {
+"b": "Particulièrement riche en vitamine C",
+"r": "Coulis, tarte, salade de fruits"
+},
+"Myrtillier": {
+"b": "Source de vitamine K1 et manganèse",
+"r": "Smoothie, mousse, yaourt, tarte"
+},
+"Mûrier sans épines": {
+"b": "Riche en manganèse",
+"r": "Tarte, coulis, canard, gibier"
+},
+"Vigne (raisin de table)": {
+"a": "Mangé en France vers le XVIᵉ s.",
+"b": "Contient des polyphénols (raisin noir)",
+"r": "Tarte, clafoutis"
+},
+"Pommier": {
+"b": "Contient des fibres",
+"r": "Salade, compote, tarte"
+},
+"Poirier": {
+"b": "Source de fibres (poire Conférence)",
+"r": "Salade, compote, tarte"
+},
+"Cerisier": {
+"a": "Connue en Gaule dès l'Antiquité",
+"r": "Coulis, mousse, tarte, clafoutis"
+},
+"Prunier": {
+"r": "Fraîche, tarte, confiture"
+},
+"Pêcher": {
+"b": "Contient de la vitamine C",
+"r": "Salade de fruits, compote"
+},
+"Abricotier": {
+"a": "Serait venu d'Italie au XVᵉ s.",
+"b": "Riche en bêta-carotène",
+"r": "Tarte, clafoutis, tajine"
+},
+"Figuier": {
+"b": "Contient des fibres",
+"r": "Crue, en tarte ou crumble"
+},
+"Cognassier": {
+"a": "Naturalisé surtout dans le Midi",
+"b": "Source de vitamine C",
+"r": "Confiture, gelée, compote"
+},
+"Noisetier": {
+"a": "Grande culture depuis 1970",
+"b": "Riche en vitamine E",
+"r": "Pâtisserie, sauces, desserts"
+},
+"Citronnier (en pot)": {
+"b": "Riche en vitamine C",
+"r": "Plats salés, sucrés, tarte"
+},
+"Pois mange-tout": {
+"b": "Source de vitamines B9 et C",
+"r": "Salade, à peine cuit, sauté"
+},
+"Haricot sec (coco, lingot)": {
+"a": "En France au XVIᵉ s.",
+"b": "Protéines, fibres, vitamine B9",
+"r": "Cuit : sauce tomate, salade, houmous"
+},
+"Potiron (citrouille)": {
+"b": "Riche en vitamine A",
+"r": "Soupe, gratin, flan, salade"
+},
+"Courge spaghetti": {
+"r": "Cuite, avec une sauce bolognaise"
+},
+"Pâtisson": {
+"r": "À la poêle, en gratin, farci"
+},
+"Courge musquée de Provence": {
+"r": "Soupe, purée, gratin, flan, tarte"
+},
+"Pastèque": {
+"b": "Contient un peu de provitamine A",
+"r": "Salade, carpaccio, granité, glace"
+},
+"Gombo": {
+"r": "Pour épaissir soupes et ragoûts"
+},
+"Pois chiche": {
+"a": "Culture conseillée sous Charlemagne",
+"b": "Source de protéines, fibres (cuit)",
+"r": "Cuit : salade, couscous, ragoût"
+},
+"Laitue romaine": {
+"b": "Riche en vitamines B9 et K1",
+"r": "Crue, salade César"
+},
+"Laitue batavia": {
+"b": "Source de vitamine B9",
+"r": "Crue, en salade, sandwich, wrap"
+},
+"Laitue feuille de chêne": {
+"b": "Riche en vitamine K1",
+"r": "Crue, en salade"
+},
+"Mesclun": {
+"a": "Né à Nice, selon la tradition",
+"r": "Mélange de jeunes feuilles en salade"
+},
+"Chou rouge": {
+"b": "Source de vitamines C et B9 (cru)",
+"r": "Salade, en fondue"
+},
+"Chou de Milan": {
+"b": "Source de vitamine C (cuit)",
+"r": "Chou farci, cru avec des noix"
+},
+"Chou-rave": {
+"b": "Source de fibres et de potassium",
+"r": "Potage, ragoût, sauté"
+},
+"Chou chinois (pé-tsaï)": {
+"r": "Cru en salade ou cuit"
+},
+"Pak choï": {
+"r": "Sauté à l'ail, en soupe"
+},
+"Chou romanesco": {
+"a": "Essor depuis les années 1990"
+},
+"Endive": {
+"a": "Présentée en France en 1875",
+"b": "Contient de la vitamine B9",
+"r": "Crue en salade, avec noix et poire"
+},
+"Radicchio (chicorée rouge)": {
+"r": "Grillé à l'huile d'olive, en salade"
+},
+"Chicorée pain de sucre": {
+"r": "En salade ou cuite"
+},
+"Pissenlit cultivé": {
+"a": "Culture lancée à Montmagny en 1857",
+"b": "Riche en vitamines K1, A et C",
+"r": "En salade, cuit comme l'épinard"
+},
+"Cresson alénois": {
+"r": "Mangé surtout en jeune pousse"
+},
+"Pourpier": {
+"r": "Jeunes feuilles en salade"
+},
+"Arroche": {
+"r": "Jeune feuille en salade"
+},
+"Tétragone": {
+"a": "Introduite en France en 1830",
+"b": "Source de vitamines C et B6 (cuite)"
+},
+"Mizuna": {
+"r": "Salade, légume cuit, soupe"
+},
+"Oignon rouge": {
+"b": "Contient de la vitamine B9",
+"r": "Salades, plats d'été, burger"
+},
+"Oignon nouveau (cébette)": {
+"b": "Riche en vitamine B9",
+"r": "Salade, wok, plats de viande"
+},
+"Salsifis": {
+"b": "Source de fibres",
+"r": "Cru en salade, gratin, poêlée"
+},
+"Crosne": {
+"r": "En sauce, en salade, en gratin"
+},
+"Rutabaga": {
+"r": "Ragoût, soupe"
+},
+"Cerfeuil tubéreux": {
+"r": "Sauté, en sauce, en purée"
+},
+"Cardon": {
+"b": "Source de potassium",
+"r": "Gratin, purée, sauté à la poêle"
+},
+"Tomate cœur de bœuf": {
+"b": "Contient de la vitamine B9",
+"r": "En salade, cuite ou rôtie"
+},
+"Raifort": {
+"r": "Râpé en condiment, en sauce"
+},
+"Ciboule": {
+"r": "Salades, sautés, soupes, sauces"
+},
+"Ciboulette chinoise": {
+"r": "Crudités, omelette, sautée au wok"
+},
+"Livèche": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Condiment, recettes d'agneau"
+},
+"Hysope": {
+"b": "Plante mellifère",
+"r": "Condiment"
+},
+"Anis vert": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Crudités, salades, potages"
+},
+"Camomille romaine": {
+"a": "Indigène en France",
+"r": "Fleurs : salades, desserts, tisane"
+},
+"Thym citron": {
+"r": "Tisane, salades, sauces"
+},
+"Ail des ours": {
+"b": "Plante mellifère",
+"r": "Salade, pesto, soupe"
+},
+"Stévia": {
+"b": "Contient des édulcorants naturels"
+},
+"Agastache": {
+"b": "Appréciée des abeilles",
+"r": "Feuilles et fleurs en salade, tisane"
+},
+"Angélique": {
+"r": "Pâtisserie, confiserie, liqueur"
+},
+"Shiso (périlla)": {
+"r": "Avec sushi, sashimi, tempura"
+},
+"Citronnelle": {
+"r": "Marinades, potages"
+},
+"Pimprenelle": {
+"r": "Salades, plats en sauce"
+},
+"Basilic thaï": {
+"r": "Cuisine thaïlandaise"
+},
+"Bleuet": {
+"b": "Butiné par les abeilles"
+},
+"Pavot de Californie": {
+"a": "Acclimaté dans le sud et l'ouest"
+},
+"Rudbeckia": {
+"b": "Très appréciée des papillons"
+},
+"Échinacée": {
+"b": "Attire papillons, bourdons, abeilles"
+},
+"Muguet": {
+"a": "Présent presque partout en France"
+},
+"Jacinthe": {
+"a": "Naturalisée dans le sud de la France"
+},
+"Achillée": {
+"b": "Plante mellifère"
+},
+"Chèvrefeuille": {
+"b": "Attire les papillons de nuit"
+},
+"Fraisier des bois": {
+"b": "Mellifère, visitée par les abeilles"
+},
+"Groseillier à maquereau": {
+"a": "Sauvage dans les Alpes et l'Est",
+"b": "Riche en vitamine C",
+"r": "Confiture, coulis, chutney"
+},
+"Casseille (josta)": {
+"r": "Confiture, sorbet"
+},
+"Physalis": {
+"r": "Bien mûr : à la croque, en confiture"
+},
+"Kiwi": {
+"a": "En France vers 1900",
+"b": "Riche en vitamine C"
+},
+"Kiwaï": {
+"b": "Très riche en vitamine C",
+"r": "Frais, en confiture"
+},
+"Sureau noir": {
+"r": "Fleurs : sirop, beignets"
+},
+"Camerisier (baie de mai)": {
+"b": "Riche en vitamine C (variable)",
+"r": "Nature ou en gelée"
+},
+"Aronia": {
+"b": "Attire de nombreux pollinisateurs"
+},
+"Goji": {
+"a": "Cultivé notamment en Maine-et-Loire",
+"r": "Séché ou en jus"
+},
+"Nectarinier": {
+"b": "Contient de la vitamine C",
+"r": "Compote, tarte, carpaccio"
+},
+"Mirabellier": {
+"a": "Ramenée au XVᵉ s. par le roi René",
+"b": "Contient de la vitamine E"
+},
+"Griottier": {
+"a": "Spontané surtout dans la moitié nord",
+"r": "Confiture, conserve à l'eau-de-vie"
+},
+"Néflier": {
+"a": "Culture conseillée sous Charlemagne",
+"r": "Blette, en compote ou confiture"
+},
+"Kaki (plaqueminier)": {
+"a": "Cultivé dès le milieu du XIXᵉ s.",
+"b": "Source de fibres",
+"r": "Frais, en salade, en dessert"
+},
+"Noyer": {
+"b": "Source de vitamine B9",
+"r": "Salades, pâtisseries, gratins"
+},
+"Châtaignier": {
+"a": "Apogée de la culture : XVIᵉ-XVIIᵉ s.",
+"b": "Source de fibres, B9 et B6",
+"r": "Grillée, purée, soupe, dessert"
+},
+"Amandier": {
+"b": "Riche en fibres",
+"r": "Pâtisserie, salade, sauce"
+},
+"Olivier": {
+"a": "À Marseille vers 600 av. J.-C."
+},
+"Grenadier": {
+"b": "Contient de la vitamine C",
+"r": "Salades, plats de viande"
+},
+"Nashi (poirier asiatique)": {
+"a": "Cultivé depuis les années 1980"
+},
+"Arbousier": {
+"r": "Cru, marmelade, confiture"
+},
+"Kumquat (en pot)": {
+"r": "Compote, confit, pâtisserie"
+},
+"Pomme de terre Ratte": {
+"a": "Variété ancienne du Lyonnais"
+},
+"Haricot beurre": {
+"b": "Source de vitamine B9 (cuit)",
+"r": "Cuit à l'eau ou à la vapeur"
+},
+"Piment d'Espelette": {
+"a": "Venu en France aux XVIᵉ-XVIIᵉ s.",
+"r": "Piperade, axoa, poulet basquaise"
+},
+"Oignon rosé de Roscoff": {
+"a": "Apporté au XVIIᵉ s. par un moine"
+},
+"Poivron jaune": {
+"b": "Particulièrement riche en vitamine C",
+"r": "En salade, au four, grillé, farci"
+},
+"Lentille": {
+"b": "Protéines et glucides (cuite)",
+"r": "Cuite, en soupe"
+},
+"Quinoa": {
+"a": "Grande culture en France depuis 2009",
+"r": "Soupe, salade, gratin"
+},
+"Poire de terre (yacon)": {
+"a": "Introduite à la fin du XIXᵉ s."
+},
+"Oca du Pérou": {
+"a": "Introduit en France vers 1850"
+},
+"Amarante": {
+"r": "Feuilles comme des épinards, graines"
+},
+"Arachide (cacahuète)": {
+"b": "Enrichit le sol en azote",
+"r": "Sauce saté"
+},
+"Soja (edamame)": {
+"b": "Source de protéines et de fibres",
+"r": "Grains cuits à l'eau, salés"
+},
+"Luffa (éponge végétale)": {
+"b": "Fruit mûr utilisé comme éponge"
+},
+"Cresson de fontaine": {
+"a": "Cressonnières en France au XIXᵉ s.",
+"b": "Riche en vitamines K1, C et A",
+"r": "Salade, poêlé, en soupe"
+},
+"Claytone de Cuba": {
+"r": "En salade ou cuite"
+},
+"Ficoïde glaciale": {
+"r": "Comme l'épinard, ou crue en salade"
+},
+"Moutarde de Chine": {
+"r": "Feuilles dans les cuisines d'Asie"
+},
+"Chervis": {
+"a": "XVᵉ s. selon certains auteurs"
+},
+"Chénopode Bon-Henri": {
+"r": "Feuilles et inflorescences cuites"
+},
+"Courge de Siam": {
+"r": "Confiture « cheveux d'ange »"
+},
+"Gingembre (en pot)": {
+"r": "Cuisines d'Asie, pain d'épices"
+},
+"Monarde": {
+"r": "Tisanes, fleurs comestibles"
+},
+"Herbe à chat (cataire)": {
+"a": "Culture conseillée sous Charlemagne"
+},
+"Fenugrec": {
+"a": "Cité au Moyen Âge (De Villis)",
+"b": "Utilisé comme engrais vert"
+},
+"Cumin": {
+"a": "Culture conseillée sous Charlemagne"
+},
+"Coriandre vietnamienne": {
+"r": "Feuilles en cuisine asiatique"
+},
+"Menthe poivrée": {
+"r": "En cuisine, en infusion"
+},
+"Thym serpolet": {
+"b": "Plante mellifère"
+},
+"Sauge ananas": {
+"r": "Pour parfumer des recettes"
+},
+"Alysse odorante": {
+"a": "Méditerranée, Gironde et Pays basque"
+},
+"Lantana": {
+"b": "Attire papillons et abeilles"
+},
+"Giroflée": {
+"b": "Fleurit tôt et attire les abeilles"
+},
+"Violette odorante": {
+"r": "Jeunes feuilles en salade, soupes"
+},
+"Bruyère d'hiver": {
+"a": "Très rare à l'état sauvage"
+},
+"Gaura": {
+"b": "Attire abeilles et papillons"
+},
+"Delphinium (pied-d'alouette)": {
+"b": "Attire papillons et bourdons"
+},
+"Mandarinier (en pot)": {
+"b": "Riche en vitamine C",
+"r": "Desserts, salades, plats cuisinés"
+},
+"Oranger (en pot)": {
+"b": "Riche en vitamine C",
+"r": "Entière, en jus, en salade"
+},
+"Néflier du Japon (bibacier)": {
+"b": "Inflorescences mellifères"
+},
+"Feijoa": {
+"b": "Chair riche en vitamine C"
+},
+"Asiminier": {
+"r": "Frais, sorbet, yaourt, pâtisserie"
+},
+"Jujubier": {
+"b": "Riche en vitamine C"
+},
+"Cornouiller mâle": {
+"a": "Assez commun dans l'est de la France",
+"b": "Fleurit tôt, utile aux abeilles",
+"r": "Cuites : gelée, marmelade"
+},
+"Argousier": {
+"r": "Confiture, sirop, gelée, jus"
+},
+"Amélanchier": {
+"a": "Une espèce indigène en Provence",
+"r": "En confiture"
+},
+"Mûre de Logan": {
+"r": "Crue, en jus ou confiture"
+},
+"Tomatillo": {
+"r": "Salsa verde mexicaine"
+}
+}

@@ -32,6 +32,7 @@ if (APP) {  // on reprend les données de l'appli et on en garde une copie pour 
     extrait('const COURANTES = [', '];').replace('const COURANTES', 'var COURANTES')].join('\n');
   fs.writeFileSync(path.join(DONNEES, 'appli-extraits.js'), code + '\n');
   fs.copyFileSync(path.join(APP, 'web', 'data', 'plantes.json'), path.join(DONNEES, 'plantes.json'));
+  fs.copyFileSync(path.join(APP, 'web', 'data', 'infos.json'), path.join(DONNEES, 'infos.json'));  // « Bon à savoir » (histoire, bienfaits, idées recettes), vérifiés et sourcés
 }
 const E = undefined; // lecture « climat moyen » (Centre et Ouest), comme l'appli sans région choisie
 eval(fs.readFileSync(path.join(DONNEES, 'appli-extraits.js'), 'utf8'));
@@ -41,6 +42,14 @@ const rang = p => { const i = COURANTES.indexOf(p.Nom); return i < 0 ? 999 : i; 
 PLANTES.forEach((p, i) => p._ordre = i);
 const triCourantes = (a, b) => rang(a) - rang(b) || a._ordre - b._ordre;
 const NB = PLANTES.length;
+const slug = require('./slug.js');
+let INFOS = {}; try { INFOS = JSON.parse(fs.readFileSync(path.join(DONNEES, 'infos.json'), 'utf8')); } catch (e) {}
+const PAR_NOM_MIN = new Map(PLANTES.map(p => [p.Nom.toLowerCase(), p]));
+const lienPlante = p => `/plantes/${slug(p.Nom)}/`;
+// nom de plante avec lien vers sa page (le nom affiché reste tel quel)
+const nomLie = (n, cls = '') => { const p = PAR_NOM_MIN.get(String(n).trim().toLowerCase()); return p ? `<a${cls ? ` class="${cls}"` : ''} href="${lienPlante(p)}">${esc(n)}</a>` : esc(n); };
+// liste « Basilic, œillet d'Inde, carotte » : chaque nom connu de l'encyclopédie devient un lien
+const listeLiee = txt => String(txt).split(/,\s*/).map(x => nomLie(x)).join(', ');
 const parCat = c => PLANTES.filter(p => p['Catégorie'] === c).length;
 const CATS = [['Légume', 'Légumes'], ['Aromate', 'Aromates'], ['Fleur', 'Fleurs'], ['Petit fruit', 'Petits fruits'], ['Arbre fruitier', 'Arbres fruitiers']];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -58,6 +67,7 @@ const entete = actif => `<header class="entete"><div class="cadre">
 <a href="/#fonctions"${actif === 'fonctions' ? ' class="actif"' : ''}>L'appli</a>
 <a href="/#saisons">Les saisons</a>
 <a href="/conseils/"${actif === 'conseils' ? ' class="actif"' : ''}>Conseils</a>
+<a href="/plantes/"${actif === 'plantes' ? ' class="actif"' : ''}>Plantes</a>
 <a href="/#questions">Questions</a>
 ${btnPlay('petit', 'Télécharger')}
 </nav></div></header>`;
@@ -69,7 +79,8 @@ const pied = () => `<footer class="pied"><div class="cadre">
 <li><a data-ce-mois href="/conseils/${slugMois(MOIS_AUJ)}/">Que planter en ${MOIS[MOIS_AUJ - 1]}</a></li>
 <li><a href="/conseils/au-potager-cette-semaine/">Au potager cette semaine</a></li>
 <li><a href="/conseils/bons-et-mauvais-voisins/">Bons et mauvais voisins</a></li>
-<li><a href="/conseils/">Tous les conseils</a></li></ul></div>
+<li><a href="/conseils/">Tous les conseils</a></li>
+<li><a href="/plantes/">Les ${NB} fiches de plantes</a></li></ul></div>
 <div><h3>Informations</h3><ul>
 <li><a href="${PLAY}" rel="noopener">L'appli sur Google Play</a></li>
 <li><a href="/mentions-legales.html">Mentions légales</a></li>
@@ -268,7 +279,7 @@ const RUBRIQUES = [
 ];
 function carte(p, champ, detail) {
   const infos = [p['Exposition'], p['Difficulté'] === 'Facile' ? 'facile' : p['Difficulté'] === 'Moyen' ? 'difficulté moyenne' : 'délicat'].filter(ok).join(' · ');
-  return `<article class="plante"><h3>${esc(p.Nom)}</h3><div class="periode">${esc(champ)} : ${esc(p[champ])}</div><p class="infos">${esc(infos)}</p>${detail && ok(p.Astuce) ? `<p class="astuce">💡 ${esc(p.Astuce)}</p>` : ''}</article>`;
+  return `<article class="plante"><h3>${nomLie(p.Nom)}</h3><div class="periode">${esc(champ)} : ${esc(p[champ])}</div><p class="infos">${esc(infos)}</p>${detail && ok(p.Astuce) ? `<p class="astuce">💡 ${esc(p.Astuce)}</p>` : ''}</article>`;
 }
 function mois(m) {
   const nomM = MOIS[m - 1], Nom = nomM[0].toUpperCase() + nomM.slice(1);
@@ -284,7 +295,7 @@ function mois(m) {
     if (!b.liste.length) return '';
     const groupes = CATS.map(([c, cs]) => [cs, b.liste.filter(p => p['Catégorie'] === c)]).filter(g => g[1].length);
     const contenu = b.id === 'recolte'
-      ? groupes.map(([cs, l]) => `<h3 class="cat">${cs} <small class="muted">(${l.length})</small></h3><div class="puces">${l.map(p => `<span>${esc(p.Nom)} <small>· ${esc(p[b.champ])}</small></span>`).join('')}</div>`).join('')
+      ? groupes.map(([cs, l]) => `<h3 class="cat">${cs} <small class="muted">(${l.length})</small></h3><div class="puces">${l.map(p => `<span>${nomLie(p.Nom)} <small>· ${esc(p[b.champ])}</small></span>`).join('')}</div>`).join('')
       : groupes.map(([cs, l]) => `<h3 class="cat">${cs} <small class="muted">(${l.length})</small></h3><div class="grille">${l.map(p => carte(p, b.champ, b.detail && (p['Catégorie'] === 'Légume' || p['Catégorie'] === 'Aromate'))).join('')}</div>`).join('');
     return `<section class="rubrique" id="${b.id}" aria-labelledby="t-${b.id}"><h2 id="t-${b.id}"><span class="ico" aria-hidden="true">${b.ico}</span>${b.titre} en ${nomM}</h2><p>${b.intro}</p>${contenu}</section>`;
   };
@@ -312,7 +323,7 @@ function voisins() {
   const liste = PLANTES.filter(p => ['Légume', 'Aromate'].includes(p['Catégorie']) && (ok(p['Bons voisins']) || ok(p['Mauvais voisins']))).sort(triCourantes);
   const chemin = '/conseils/bons-et-mauvais-voisins/';
   const ariane = [['Accueil', '/'], ['Conseils', '/conseils/'], ['Bons et mauvais voisins', chemin]];
-  const ligne = p => `<tr><td>${esc(p.Nom)}</td><td class="bon" data-l="Bons voisins">${ok(p['Bons voisins']) ? esc(p['Bons voisins']) : '—'}</td><td class="mauvais" data-l="Mauvais voisins">${ok(p['Mauvais voisins']) ? esc(p['Mauvais voisins']) : '—'}</td></tr>`;
+  const ligne = p => `<tr><td>${nomLie(p.Nom)}</td><td class="bon" data-l="Bons voisins">${ok(p['Bons voisins']) ? esc(p['Bons voisins']) : '—'}</td><td class="mauvais" data-l="Mauvais voisins">${ok(p['Mauvais voisins']) ? esc(p['Mauvais voisins']) : '—'}</td></tr>`;
   const table = (cs, l) => `<h2>${cs}</h2><div class="defile"><table class="table-voisins"><thead><tr><th scope="col">Plante</th><th scope="col">Bons voisins</th><th scope="col">Mauvais voisins</th></tr></thead><tbody>${l.map(ligne).join('')}</tbody></table></div>`;
   const corps = `<div class="cadre etroit texte">
 ${filHtml(ariane)}
@@ -353,7 +364,7 @@ function semaine() {
   const listes = champs.map(([c, id, ico, titre]) => [ico, titre, PLANTES.filter(p => actif(p, c)).sort(triCourantes)]);
   const recolte = PLANTES.filter(p => actif(p, 'Récolte')).sort(triCourantes);
   const verbe = { "Semis à l'abri": 'à semer à l\'abri', 'Semis en place': 'à semer en pleine terre', 'Plantation': 'à planter' };
-  const carteS = ([p, c]) => `<article class="plante"><h3>${esc(p.Nom)}</h3><div class="periode">${verbe[c]} : ${esc(p[c])}</div><p class="infos">${esc([p['Catégorie'], p['Exposition']].filter(ok).join(' · '))}</p>${(p['Catégorie'] === 'Légume' || p['Catégorie'] === 'Aromate') && ok(p.Astuce) ? `<p class="astuce">💡 ${esc(p.Astuce)}</p>` : ''}</article>`;
+  const carteS = ([p, c]) => `<article class="plante"><h3>${nomLie(p.Nom)}</h3><div class="periode">${verbe[c]} : ${esc(p[c])}</div><p class="infos">${esc([p['Catégorie'], p['Exposition']].filter(ok).join(' · '))}</p>${(p['Catégorie'] === 'Légume' || p['Catégorie'] === 'Aromate') && ok(p.Astuce) ? `<p class="astuce">💡 ${esc(p.Astuce)}</p>` : ''}</article>`;
   const debut = dateFr(lundi), fin = dateFr(plusJours(lundi, 6), true);
   const chemin = '/conseils/au-potager-cette-semaine/';
   const ariane = [['Accueil', '/'], ['Conseils', '/conseils/'], ['Au potager cette semaine', chemin]];
@@ -387,11 +398,79 @@ ${filHtml(ariane)}
 <div class="cartes-conseils"><a href="/conseils/au-potager-cette-semaine/" class="maintenant"><b>Au potager cette semaine</b><span>Du ${sem.debut} au ${sem.fin} : ce qui commence, ce qui se termine</span></a></div>
 <h2 style="margin-top:56px">Que planter ce mois-ci ?</h2>
 <div class="cartes-conseils">${stats.map(s => `<a href="/conseils/${slugMois(s.m)}/" data-mois="${s.m}" data-nom="${s.nomM}"><b>${s.nomM[0].toUpperCase() + s.nomM.slice(1)}</b><span>${s.nbSemPlant} à semer ou planter · ${s.nbRec} à récolter</span></a>`).join('')}</div>
+<h2 style="margin-top:56px">Les fiches de plantes</h2>
+<div class="cartes-conseils"><a href="/plantes/"><b>Les ${NB} plantes du potager</b><span>Semis, plantation, récolte, culture et voisins, plante par plante</span></a></div>
 <h2 style="margin-top:56px">Les associations</h2>
 <div class="cartes-conseils"><a href="/conseils/bons-et-mauvais-voisins/"><b>Bons et mauvais voisins</b><span>Le tableau des associations de légumes et d'aromates</span></a></div>
 ${encartAppli('Des conseils au bon moment', 'Dans l\'appli, ces conseils s\'adaptent à votre région et aux plantes de votre potager.')}
 </div>`;
   ecrire('conseils/index.html', page({ chemin, actif: 'conseils', titre: 'Conseils potager : que planter chaque mois ?', description: 'Le calendrier du potager mois par mois : que semer, planter et récolter, et le tableau des bons et mauvais voisins. Par l\'appli Mon Potager en poche.', corps, jsonld: [fil(ariane)] }));
+}
+
+/* ---------- Plantes : une page par fiche de l'encyclopédie, et la liste de toutes les plantes ---------- */
+// Tout vient de l'encyclopédie de l'appli (web/data/plantes.json et infos.json) : aucun texte n'est inventé.
+const CHAMPS_CAL = [["Semis à l'abri", '🏠'], ['Semis en place', '🌱'], ['Plantation', '🪴'], ['Récolte', '🧺']];
+const minus = t => t ? t[0].toLowerCase() + t.slice(1) : t;
+const ligneInfo = (label, val) => ok(val) ? `<tr><th scope="row">${label}</th><td>${esc(val)}</td></tr>` : '';
+function plante(p) {
+  const nom = p.Nom, chemin = lienPlante(p), info = INFOS[nom] || {};
+  const cat = p['Catégorie'], catPl = (CATS.find(c => c[0] === cat) || [cat, cat])[1];
+  const ariane = [['Accueil', '/'], ['Plantes', '/plantes/'], [nom, chemin]];
+  const cal = CHAMPS_CAL.filter(([c]) => ok(p[c]));
+  // mois où l'on peut semer ou planter : liens vers les pages « Que planter en … »
+  const moisAction = [...new Set(CHAMPS_CAL.slice(0, 3).flatMap(([c]) => [...moisDe(p[c])]))].sort((a, b) => a - b);
+  const resumeCal = cal.map(([c]) => `${minus(c === 'Récolte' ? 'récolte' : c)} ${minus(p[c])}`).join(', ');
+  const chap = `${nom} (${minus(cat)}, famille des ${p.Famille}) : ${minus(p['Difficulté'])} à cultiver, ${minus(p.Cycle)}, ${minus(p.Exposition)}.${resumeCal ? ` Au potager : ${resumeCal}.` : ''}`;
+  const famille = PLANTES.filter(x => x.Famille === p.Famille && x.Nom !== nom).sort(triCourantes).slice(0, 10);
+  const memeCat = PLANTES.filter(x => x['Catégorie'] === cat && x.Nom !== nom && x.Famille !== p.Famille).sort(triCourantes).slice(0, 8);
+  const bonASavoir = [['Histoire', info.a], ['Bienfaits', info.b], ['Idées recettes', info.r]].filter(x => x[1]);
+  const corps = `<div class="cadre etroit">
+${filHtml(ariane)}
+<header class="page-titre fiche-titre"><div><span class="surtitre">${esc(cat)} · ${esc(p.Famille)}</span><h1>${esc(nom)}</h1>
+<p class="chapeau">${esc(chap)}</p>
+<div class="resume"><span>Difficulté : <b>${esc(p['Difficulté'])}</b></span><span>${esc(p.Cycle)}</span><span>${esc(p.Exposition)}</span>${ok(p['Hauteur adulte']) ? `<span>Hauteur : <b>${esc(p['Hauteur adulte'])}</b></span>` : ''}</div></div>
+<img class="fiche-dessin" src="/img/plantes/${slug(nom)}.webp" width="360" height="270" alt="Dessin : ${esc(nom)} au potager, tel qu'il apparaît dans l'appli Mon Potager en poche"></header>
+
+<section class="rubrique" aria-labelledby="t-cal"><h2 id="t-cal"><span class="ico" aria-hidden="true">📅</span>${esc(nom)} : quand semer, planter et récolter ?</h2>
+<div class="defile"><table class="table-fiche"><tbody>${cal.map(([c, ico]) => `<tr><th scope="row">${ico} ${esc(c)}</th><td>${esc(p[c])}</td></tr>`).join('')}${ligneInfo('Délai avant récolte', p['Délai avant récolte'])}${ligneInfo('Germination', p['Germination (température idéale · durée)'])}${ligneInfo('Profondeur de semis', p['Profondeur de semis'])}</tbody></table></div>
+<p class="muted">Périodes pour un climat moyen (Centre et Ouest de la France). Au printemps, comptez environ 15 jours de retard dans le Nord et l'Est, près d'un mois en montagne, et environ 15 jours d'avance dans le Sud. L'appli adapte ces dates à votre région.</p>
+${moisAction.length ? `<p>À voir aussi : ${moisAction.map(m => `<a href="/conseils/${slugMois(m)}/">que planter en ${MOIS[m - 1]}</a>`).join(' · ')}</p>` : ''}</section>
+
+${ok(p['Pour gagner du temps (intérieur, voile)']) ? `<section class="rubrique" aria-labelledby="t-temps"><h2 id="t-temps"><span class="ico" aria-hidden="true">⏱️</span>Pour gagner du temps</h2><p>${esc(p['Pour gagner du temps (intérieur, voile)'])}</p></section>` : ''}
+
+<section class="rubrique" aria-labelledby="t-culture"><h2 id="t-culture"><span class="ico" aria-hidden="true">🌿</span>Culture et entretien</h2>
+<div class="defile"><table class="table-fiche"><tbody>${ligneInfo('Exposition', p.Exposition)}${ligneInfo('Sol idéal', p['Sol idéal'])}${ligneInfo('Arrosage', p.Arrosage)}${ligneInfo('Place à prévoir', p['Place dans la grille'] ? p['Place dans la grille'] + ' (1 case = 50 × 50 cm)' : '')}${ligneInfo('Sensible au gel', p['Sensible au gel'])}${ligneInfo('Entretien', p['Entretien clé'])}${ligneInfo('Bouturage, multiplication', p['Bouturage / multiplication'])}</tbody></table></div></section>
+
+<section class="rubrique" aria-labelledby="t-voisins"><h2 id="t-voisins"><span class="ico" aria-hidden="true">🤝</span>Voisins et ennemis</h2>
+<div class="defile"><table class="table-fiche"><tbody>${ok(p['Bons voisins']) ? `<tr><th scope="row">Bons voisins</th><td class="bon">${listeLiee(p['Bons voisins'])}</td></tr>` : ''}${ok(p['Mauvais voisins']) ? `<tr><th scope="row">Mauvais voisins</th><td class="mauvais">${listeLiee(p['Mauvais voisins'])}</td></tr>` : ''}${ligneInfo('Ennemis principaux', p['Ennemis principaux'])}</tbody></table></div>
+<p><a href="/conseils/bons-et-mauvais-voisins/">Le tableau de tous les bons et mauvais voisins</a></p></section>
+
+${ok(p.Astuce) ? `<div class="encadre"><b>💡 L'astuce :</b> ${esc(p.Astuce)}</div>` : ''}
+${bonASavoir.length ? `<section class="rubrique" aria-labelledby="t-savoir"><h2 id="t-savoir"><span class="ico" aria-hidden="true">📖</span>Bon à savoir</h2>${bonASavoir.map(([t, v]) => `<p><b>${t} :</b> ${esc(v)}</p>`).join('')}</section>` : ''}
+${ok(p['Précautions']) ? `<div class="encadre"><b>Précaution :</b> ${esc(p['Précautions'])}</div>` : ''}
+
+${encartAppli(`${esc(nom)} dans votre potager`, `Placez-le dans votre potager en relief : l'appli vous rappelle quand semer, arroser et récolter, selon votre région, et vous prévient si un mauvais voisin est à côté.`)}
+
+${famille.length ? `<section class="rubrique"><h2>Même famille : ${esc(p.Famille)}</h2><div class="puces">${famille.map(x => `<span>${nomLie(x.Nom)}</span>`).join('')}</div></section>` : ''}
+${memeCat.length ? `<section class="rubrique"><h2>Autres ${esc(minus(catPl))}</h2><div class="puces">${memeCat.map(x => `<span>${nomLie(x.Nom)}</span>`).join('')}</div><p><a href="/plantes/#${slug(catPl)}">Toutes les ${esc(minus(catPl))}</a></p></section>` : ''}
+<p class="muted" style="margin-top:28px">Source : fiche « ${esc(nom)} » de l'encyclopédie de l'appli Mon Potager en poche. Conseils donnés à titre indicatif : le climat, le sol, l'exposition et les variétés les font varier.</p>
+</div>`;
+  const desc = `${nom} au potager : ${resumeCal || 'culture'}. Exposition, arrosage, sol, bons et mauvais voisins, ennemis et astuces.`;
+  ecrire(`plantes/${slug(nom)}/index.html`, page({ chemin, actif: 'plantes', titre: `${nom} : semis, plantation, récolte et voisins | Mon Potager en poche`, description: desc.length > 158 ? desc.slice(0, 155).replace(/[ ,.;:]+\S*$/, '') + '…' : desc, corps, typeOg: 'article', image: `/img/plantes/${slug(nom)}.webp`,
+    jsonld: [fil(ariane), { '@context': 'https://schema.org', '@type': 'Article', headline: `${nom} : semis, plantation, récolte et voisins`, inLanguage: 'fr-FR', dateModified: '__MODIF__', author: { '@id': URL_SITE + '/#editeur' }, publisher: ORGA, mainEntityOfPage: URL_SITE + chemin, image: `${URL_SITE}/img/plantes/${slug(nom)}.webp`, about: { '@type': 'Thing', name: nom } }] }));
+}
+function plantesIndex() {
+  const chemin = '/plantes/';
+  const ariane = [['Accueil', '/'], ['Plantes', chemin]];
+  const corps = `<div class="cadre">
+${filHtml(ariane)}
+<header class="page-titre"><span class="surtitre">Encyclopédie</span><h1>Les ${NB} plantes du potager</h1><p class="chapeau">Légumes, aromates, fleurs, petits fruits et arbres fruitiers : pour chacun, quand semer, planter et récolter, comment le cultiver et avec quels voisins. Ce sont les fiches de l'encyclopédie de l'appli Mon Potager en poche.</p>
+<div class="resume">${CATS.map(([c, cs]) => `<a href="#${slug(cs)}">${cs} <b>${parCat(c)}</b></a>`).join('')}</div></header>
+${CATS.map(([c, cs]) => { const l = PLANTES.filter(p => p['Catégorie'] === c).sort((a, b) => a.Nom.localeCompare(b.Nom, 'fr'));
+  return `<section class="rubrique" id="${slug(cs)}" aria-labelledby="t-${slug(cs)}"><h2 id="t-${slug(cs)}">${cs} <small class="muted">(${l.length})</small></h2><div class="vignettes">${l.map(p => `<a href="${lienPlante(p)}"><img src="/img/plantes/${slug(p.Nom)}.webp" width="120" height="90" loading="lazy" alt=""><span>${esc(p.Nom)}</span></a>`).join('')}</div></section>`; }).join('\n')}
+${encartAppli('Toutes ces fiches, dans votre poche', `L'encyclopédie complète est dans l'appli, avec des dates adaptées à votre région et des rappels pour les plantes de votre potager.`)}
+</div>`;
+  ecrire('plantes/index.html', page({ chemin, actif: 'plantes', titre: `Les ${NB} plantes du potager : fiches de culture | Mon Potager en poche`, description: `Fiches de culture de ${NB} légumes, aromates, fleurs, petits fruits et arbres fruitiers : semis, plantation, récolte, arrosage, sol, bons et mauvais voisins.`, corps, jsonld: [fil(ariane)] }));
 }
 
 /* ---------- Pages légales ---------- */
@@ -438,10 +517,12 @@ function page404() {
 /* ---------- Fabrication ---------- */
 accueil();
 const stats = []; for (let m = 1; m <= 12; m++) stats.push(mois(m));
-voisins(); const sem = semaine(); conseils(stats, sem); mentions(); page404();
+voisins(); const sem = semaine(); conseils(stats, sem);
+plantesIndex(); for (const p of [...PLANTES].sort(triCourantes)) plante(p);
+mentions(); page404();
 habiller('confidentialite.html', 'Politique de confidentialité – Mon Potager en poche', 'Comment l\'appli Mon Potager en poche traite vos données : sans compte, votre potager reste sur votre téléphone.');
 habiller('conditions.html', 'Conditions d\'utilisation – Mon Potager en poche', 'Conditions d\'utilisation de l\'appli Mon Potager en poche et de son option Premium.');
-const prio = r => r === 'index.html' ? '1.0' : r.startsWith('conseils/') ? '0.8' : '0.3';
+const prio = r => r === 'index.html' ? '1.0' : r.startsWith('conseils/') ? '0.8' : r.startsWith('plantes/') ? '0.7' : '0.3';
 const urlDe = r => URL_SITE + '/' + r.replace(/index\.html$/, '');
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(r => `  <url><loc>${urlDe(r)}</loc><lastmod>${ETAT[r].d}</lastmod><priority>${prio(r)}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITE}/sitemap.xml\n`);

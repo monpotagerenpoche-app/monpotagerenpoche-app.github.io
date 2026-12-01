@@ -240,3 +240,18 @@ section{padding:90px 0}
   .apparait.vu{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Fiches de plantes (pages /plantes/) */
+.fiche-titre{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.fiche-dessin{width:300px;height:auto;max-width:42vw}
+@media (max-width:700px){.fiche-titre{grid-template-columns:1fr}.fiche-dessin{max-width:70vw;margin:0 auto;order:-1}}
+.table-fiche{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.table-fiche th,.table-fiche td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--ligne)}
+.table-fiche tr:last-child th,.table-fiche tr:last-child td{border-bottom:0}
+.table-fiche th{width:38%;font-weight:800;color:var(--encre)}
+.table-fiche td.bon a,.table-fiche td.mauvais a,.puces a,.plante h3 a{color:inherit}
+.vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.vignettes a{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:10px 8px 12px;text-decoration:none;color:var(--encre);font-weight:700;font-size:15px;text-align:center;transition:transform .15s,box-shadow .15s}
+.vignettes a:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.vignettes img{width:120px;height:90px}
+.resume span{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:9px 16px;color:var(--encre)}
+.resume span b{color:var(--vert)}
