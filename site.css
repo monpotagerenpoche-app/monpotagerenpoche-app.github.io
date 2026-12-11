@@ -1,0 +1,401 @@
+/* Mon Potager en poche — site vitrine. Couleurs et polices de l'appli. */
+@font-face{font-family:'Fredoka';font-weight:500;font-display:swap;src:url(/polices/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(/polices/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(/polices/nunito-400.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(/polices/nunito-700.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(/polices/nunito-800.woff2) format('woff2')}
+:root{
+  --fond:#F3F6EC;--encre:#1F3A24;--doux:#4D6650;--vert:#2F6B3A;--vert-fonce:#234F2B;--vert-nuit:#1D3F24;--vert-clair:#3B7C46;
+  --feuille:#DDEBD2;--pelouse:#86B25E;--ligne:#E2E9D8;--trait:#1F1F1F;--creme:#FBF8EF;--tomate:#D9472B;--soleil:#E8B23A;
+  --peche:#FBE3DA;--peche-encre:#8A2E17;--bleu-pale:#E2ECF5;--bleu-encre:#1E4566;
+  --titre:'Fredoka','Nunito',system-ui,sans-serif;--texte:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:22px;--ombre:0 18px 50px rgba(29,63,36,.16);--large:1160px;color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:17.5px;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--vert);font-weight:700;text-underline-offset:3px}
+a:hover{color:var(--vert-fonce)}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.15;margin:0 0 .45em;letter-spacing:-.005em}
+h1{font-size:clamp(34px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cadre{max-width:var(--large);margin:0 auto;padding:0 22px}
+.etroit{max-width:820px}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:6px}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:50;background:rgba(243,246,236,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.entete.ombre{border-bottom-color:var(--ligne)}
+.entete .cadre{display:flex;align-items:center;gap:18px;height:70px}
+.marque{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--vert);font-family:var(--titre);font-weight:600;font-size:21px;white-space:nowrap}
+.marque img{width:42px;height:42px;border-radius:11px;box-shadow:0 3px 10px rgba(29,63,36,.2)}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{color:var(--encre);text-decoration:none;font-weight:700;font-size:15.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--feuille)}
+.nav a.actif{color:var(--vert)}
+.nav .btn{margin-left:8px}
+.menu-btn{display:none}
+@media (max-width:1000px){
+  .marque{font-size:18px}.marque img{width:38px;height:38px}
+  .entete .cadre{position:relative}
+  .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-left:auto;padding:0 11px;border:0;border-radius:12px;background:var(--feuille);cursor:pointer;order:3}
+  .menu-btn span{display:block;height:2.6px;border-radius:2px;background:var(--vert-nuit);transition:transform .2s,opacity .2s}
+  .menu-ouvert .menu-btn span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+  .menu-ouvert .menu-btn span:nth-child(2){opacity:0}
+  .menu-ouvert .menu-btn span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+  .nav{margin-left:auto}
+  .nav a:not(.btn){display:none}
+  .menu-ouvert .nav{position:absolute;left:12px;right:12px;top:66px;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:10px;box-shadow:var(--ombre)}
+  .menu-ouvert .nav a:not(.btn){display:block;padding:13px 16px;font-size:17px;border-radius:12px}
+  .menu-ouvert .nav .btn{margin:6px 0 0;justify-content:center}
+}
+@media (max-width:480px){.entete .cadre{gap:10px;padding:0 14px}.marque{font-size:16px;gap:8px}.marque img{width:34px;height:34px}.nav .btn{margin-left:0;padding:8px 13px;font-size:13.5px;gap:6px}.nav .btn svg{width:16px;height:16px}.chiffre span{font-size:14px}}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--vert);color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px;font-size:16px;border:0;box-shadow:0 6px 18px rgba(47,107,58,.28);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:hover{background:var(--vert-fonce);transform:translateY(-1px);box-shadow:0 10px 24px rgba(47,107,58,.32)}
+.btn svg{flex:none}
+.btn.blanc{background:#fff;color:var(--vert-nuit)!important;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.btn.blanc:hover{background:var(--creme)}
+.btn.grand{font-size:18px;padding:16px 28px}
+.btn.petit{padding:9px 16px;font-size:14.5px}
+.btn.ligne{background:transparent;color:var(--vert)!important;box-shadow:inset 0 0 0 2px var(--vert)}
+.btn.ligne:hover{background:var(--feuille)}
+
+/* Héros */
+.heros{padding:0;position:relative;background:var(--vert);color:#fff;overflow:hidden;isolation:isolate}
+.heros::before{content:"";position:absolute;inset:-30% -10% auto 35%;height:150%;background:radial-gradient(closest-side,var(--vert-clair),transparent);z-index:-1}
+.heros .cadre{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:120px}
+.heros h1{color:#fff;margin-bottom:.45em}
+.heros h1 .sous{display:block;font-size:.52em;color:var(--feuille);font-weight:500;margin-top:.35em;line-height:1.2}
+.heros .chapeau{font-size:clamp(18px,1.9vw,21px);color:var(--feuille);max-width:540px;margin-bottom:28px}
+.etiquette{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.points{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;padding:0;list-style:none;color:var(--feuille);font-weight:700;font-size:15px}
+.points li{display:flex;align-items:center;gap:7px}
+.points li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--pelouse) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231D3F24' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.scene{position:relative;min-height:520px}
+.scene .jardin{position:absolute;right:-60px;top:20px;width:110%;max-width:none;border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.scene .tel{position:absolute;left:0;bottom:-40px;width:230px;transform:rotate(-4deg)}
+.vague{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--fond)}
+@media (max-width:900px){
+  .heros .cadre{grid-template-columns:1fr;padding-top:40px;padding-bottom:90px}
+  .scene{min-height:0;margin-top:10px}
+  .scene .jardin{position:relative;right:auto;top:auto;width:100%}
+  .scene .tel{width:150px;left:auto;right:-6px;bottom:-30px;transform:rotate(4deg)}
+}
+
+/* Téléphone */
+.tel{border:9px solid var(--vert-nuit);border-radius:38px;overflow:hidden;background:var(--fond);box-shadow:0 30px 70px rgba(29,63,36,.32)}
+.tel img{width:100%}
+
+/* Sections */
+section{padding:90px 0}
+.titre-section{text-align:center;max-width:720px;margin:0 auto 54px}
+.titre-section p{color:var(--doux);font-size:19px}
+.surtitre{display:inline-block;font-weight:800;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:#B23A20;margin-bottom:10px}
+
+/* Chiffres */
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-56px;position:relative;z-index:2}
+.chiffre{background:#fff;border-radius:var(--r);padding:22px 18px;text-align:center;box-shadow:var(--ombre)}
+.chiffre b{display:block;font-family:var(--titre);font-weight:600;font-size:38px;color:var(--vert);line-height:1.1}
+.chiffre span{color:var(--doux);font-weight:700;font-size:15px}
+@media (max-width:760px){.chiffres{grid-template-columns:1fr 1fr}.chiffre b{font-size:30px}}
+
+/* Fonctions (alternées) */
+.fonction{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin:0 auto 96px;max-width:1000px}
+.fonction:last-child{margin-bottom:0}
+.fonction .visuel{display:flex;justify-content:center;position:relative}
+.fonction .visuel::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--feuille);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
+.fonction .tel{width:min(290px,80%);position:relative;z-index:1}
+.fonction:nth-child(even) .visuel{order:2}
+.fonction h3{font-size:clamp(26px,2.8vw,32px)}
+.fonction p{color:var(--doux);font-size:18px}
+.fonction ul{padding:0;margin:18px 0 0;list-style:none}
+.fonction li{position:relative;padding-left:30px;margin:9px 0;font-weight:700}
+.fonction li::before{content:"";position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:50%;background:var(--vert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pastille{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--feuille);margin-bottom:16px;font-size:26px}
+@media (max-width:820px){.fonction{grid-template-columns:1fr;gap:30px;margin-bottom:70px}.fonction:nth-child(even) .visuel{order:0}.fonction .tel{width:min(250px,70%)}}
+
+/* Saisons */
+.fond-creme{background:var(--creme)}
+.saisons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.saison{margin:0;position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);background:#fff}
+.saison img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.saison figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--vert-nuit);font-family:var(--titre);font-weight:600;border-radius:999px;padding:6px 16px;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+@media (max-width:860px){.saisons{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.duo figure{margin:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--ombre)}
+.duo img{width:100%;aspect-ratio:16/12;object-fit:cover}
+.duo figcaption{padding:18px 22px 22px}
+.duo figcaption b{font-family:var(--titre);font-weight:600;font-size:22px;display:block;color:var(--vert)}
+.duo figcaption span{color:var(--doux)}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+
+/* Offres */
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:940px;margin:0 auto}
+.offre{background:#fff;border:1px solid var(--trait);border-radius:28px;padding:32px 30px;position:relative}
+.offre.premium{background:var(--vert-nuit);color:#fff;border-color:var(--vert-nuit)}
+.offre h3{font-size:28px;margin-bottom:4px}
+.offre .prix{font-weight:800;color:var(--doux);margin-bottom:18px}
+.offre.premium .prix{color:var(--feuille)}
+.offre ul{list-style:none;padding:0;margin:0}
+.offre li{padding:9px 0 9px 32px;border-top:1px solid var(--ligne);position:relative}
+.offre.premium li{border-top-color:rgba(255,255,255,.14)}
+.offre li::before{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;border-radius:50%;background:var(--feuille) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232F6B3A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.offre.premium li::before{background-color:var(--soleil)}
+.ruban{position:absolute;top:-14px;right:24px;background:var(--soleil);color:var(--vert-nuit);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+@media (max-width:760px){.offres{grid-template-columns:1fr}}
+
+/* Confiance */
+.confiance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:var(--r);padding:24px 24px 20px}
+.carte h3{font-size:20px;margin-bottom:6px}
+.carte p{color:var(--doux);margin:0}
+@media (max-width:860px){.confiance{grid-template-columns:1fr}}
+
+/* Mois */
+.bandeau-mois{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:#fff;border-radius:32px;padding:38px;box-shadow:var(--ombre);border:1px solid var(--ligne)}
+.bandeau-mois .liste-mois{display:flex;flex-wrap:wrap;gap:8px}
+.bandeau-mois .liste-mois a{text-decoration:none;background:var(--fond);border-radius:999px;padding:7px 14px;font-size:15px;color:var(--encre)}
+.bandeau-mois .liste-mois a:hover,.bandeau-mois .liste-mois a.maintenant{background:var(--vert);color:#fff}
+@media (max-width:820px){.bandeau-mois{grid-template-columns:1fr;padding:26px}}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:18px;margin:12px 0;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:18px 56px 18px 22px;font-weight:800;font-size:17.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;border-right:3px solid var(--vert);border-bottom:3px solid var(--vert);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details>div{padding:0 22px 18px;color:var(--doux)}
+
+/* Appel final */
+.appel{background:var(--vert);color:#fff;border-radius:36px;padding:56px 40px;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.appel::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,var(--vert-clair),transparent);z-index:-1}
+.appel h2{color:#fff}
+.appel p{color:var(--feuille);font-size:19px;max-width:560px;margin:0 auto 26px}
+.appel img.icone{width:84px;height:84px;border-radius:22px;margin:0 auto 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* Pied de page */
+.pied{background:var(--vert-nuit);color:var(--feuille);padding:54px 0 34px;margin-top:0;font-size:15.5px}
+.pied .cadre{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.pied a{color:#fff;font-weight:700;text-decoration:none}
+.pied a:hover{text-decoration:underline}
+.pied .marque{color:#fff;margin-bottom:12px}
+.pied ul{list-style:none;padding:0;margin:0}
+.pied li{margin:7px 0}
+.pied h3{color:#fff;font-size:17px;margin-bottom:10px}
+.pied .bas{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:13.5px;color:#A9C1A0}
+@media (max-width:760px){.pied .cadre{grid-template-columns:1fr}}
+
+/* Pages de contenu (conseils, textes légaux) */
+.fil{font-size:14.5px;color:var(--doux);margin:28px 0 14px}
+.fil a{font-weight:700;text-decoration:none}
+.fil span{margin:0 6px;opacity:.6}
+.page-titre{padding:10px 0 34px}
+.page-titre .chapeau{font-size:19px;color:var(--doux);max-width:760px}
+.cadre.etroit.texte{padding-top:36px;padding-bottom:20px}
+.fil+.page-titre,.texte .fil{margin-top:0}
+.texte h2{font-size:26px;margin-top:1.6em;color:var(--vert)}
+.texte h3{margin-top:1.2em}
+.texte ul{padding-left:22px}
+.texte li{margin:5px 0}
+.texte .card,.encadre{background:#fff;border:1px solid var(--trait);border-radius:var(--r);padding:18px 22px;margin:16px 0}
+.muted{color:var(--doux);font-size:15px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.resume a{display:flex;align-items:center;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:9px 16px;color:var(--encre)}
+.resume a b{background:var(--vert);color:#fff;border-radius:999px;padding:1px 9px;font-size:14px}
+.rubrique{margin:46px 0 0;padding:0}
+.rubrique>h2{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,32px);color:var(--encre)}
+.rubrique>h2 .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--feuille);flex:none}
+.rubrique>p{color:var(--doux)}
+.cat{font-family:var(--titre);font-weight:600;font-size:19px;color:var(--vert);margin:26px 0 12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.plante{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:16px 18px}
+.plante h3{font-size:19px;margin:0 0 2px}
+.plante .periode{font-weight:800;color:var(--vert);font-size:14.5px}
+.plante .infos{font-size:14px;color:var(--doux);margin:4px 0 0}
+.plante .astuce{font-size:14.5px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--ligne)}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puces span{background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.puces span small{color:var(--doux);font-weight:700}
+.texte+.pied,.cadre+.pied{margin-top:0}
+.encart-appli{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--vert);color:#fff;border-radius:28px;padding:26px 30px;margin:56px 0 0}
+.encart-appli img{width:70px;height:70px;border-radius:18px}
+.encart-appli b{font-family:var(--titre);font-weight:600;font-size:23px;display:block}
+.encart-appli span{color:var(--feuille)}
+@media (max-width:720px){.texte+.pied,.cadre+.pied{margin-top:0}
+.encart-appli{grid-template-columns:1fr;text-align:center}.encart-appli img{margin:0 auto}}
+.mois-nav{display:flex;justify-content:space-between;gap:12px;margin:40px 0 0;flex-wrap:wrap}
+.table-voisins{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden;font-size:15.5px}
+.table-voisins th,.table-voisins td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ligne)}
+.table-voisins tr:last-child td{border-bottom:0}
+.table-voisins th{background:var(--vert);color:#fff;font-weight:800}
+.table-voisins td:first-child{font-weight:800;white-space:nowrap}
+.table-voisins .bon{color:var(--vert)}
+.table-voisins .mauvais{color:var(--peche-encre)}
+.table-voisins td[data-l]::before{display:none}
+@media (max-width:640px){.table-voisins thead{display:none}.table-voisins,.table-voisins tbody,.table-voisins tr,.table-voisins td{display:block;width:100%}.table-voisins tr{border-bottom:1px solid var(--ligne);padding:8px 0}.table-voisins td{border:0;padding:4px 16px}.table-voisins td:first-child{font-size:18px;font-family:var(--titre);font-weight:600;padding-top:8px}.table-voisins td[data-l]::before{display:block;content:attr(data-l);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--doux)}}
+.defile{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:18px}
+.cartes-conseils{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cartes-conseils a{display:block;background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:20px;text-decoration:none;color:var(--encre);transition:transform .15s,box-shadow .15s}
+.cartes-conseils a:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.cartes-conseils a b{display:block;font-family:var(--titre);font-weight:600;font-size:21px;color:var(--vert)}
+.cartes-conseils a span{color:var(--doux);font-size:15px;font-weight:400}
+.cartes-conseils a.maintenant{border:2px solid var(--vert)}
+
+/* Apparition douce */
+@media (prefers-reduced-motion:no-preference){
+  .apparait{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .apparait.vu{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Fiches de plantes (pages /plantes/) */
+.fiche-titre{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.fiche-dessin{width:300px;height:auto;max-width:42vw}
+@media (max-width:700px){.fiche-titre{grid-template-columns:1fr}.fiche-dessin{max-width:70vw;margin:0 auto;order:-1}}
+.table-fiche{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.table-fiche th,.table-fiche td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--ligne)}
+.table-fiche tr:last-child th,.table-fiche tr:last-child td{border-bottom:0}
+.table-fiche th{width:38%;font-weight:800;color:var(--encre)}
+.table-fiche td.bon a,.table-fiche td.mauvais a,.puces a,.plante h3 a{color:inherit}
+.vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.vignettes a{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:10px 8px 12px;text-decoration:none;color:var(--encre);font-weight:700;font-size:15px;text-align:center;transition:transform .15s,box-shadow .15s}
+.vignettes a:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.vignettes img{width:120px;height:90px}
+.resume span{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:9px 16px;color:var(--encre)}
+.resume span b{color:var(--vert)}
+
+/* Frise des 12 mois (fiches, calendrier du potager) */
+:root{--c-abri:#6E9CC8;--c-place:#86B25E;--c-plantation:#2F6B3A;--c-recolte:#E07A3A}
+.defile{position:relative}
+.frise{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:10px 12px;margin:0 0 4px;font-size:14.5px}
+.frise thead th{font-weight:800;color:var(--doux);text-align:center;padding:2px 0 4px;font-size:13.5px}
+.frise thead th abbr{text-decoration:none}
+.frise tbody th{text-align:left;font-weight:800;padding:0 8px 0 2px;line-height:1.2}
+.frise .vide{width:150px;background:none}
+.frise td{height:26px;border-radius:7px;background:var(--fond)}
+.frise td.on.abri{background:var(--c-abri)}.frise td.on.place{background:var(--c-place)}.frise td.on.plantation{background:var(--c-plantation)}.frise td.on.recolte{background:var(--c-recolte)}
+.frise th.maintenant{color:var(--tomate)}
+.frise td.maintenant{box-shadow:0 0 0 2px var(--soleil)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--doux);font-weight:700;margin:8px 0 18px}
+.legende span{display:inline-flex;align-items:center;gap:7px}
+.legende i{width:16px;height:12px;border-radius:4px;display:inline-block}
+.legende i.abri{background:var(--c-abri)}.legende i.place{background:var(--c-place)}.legende i.plantation{background:var(--c-plantation)}.legende i.recolte{background:var(--c-recolte)}
+.legende i.mois-auj{background:#fff;box-shadow:inset 0 0 0 2px var(--soleil)}
+.faq-fiche{max-width:none}
+.faq-fiche summary{font-size:16.5px}
+
+/* Calendrier annuel : une ligne par plante, des petites barres par mois */
+.cal-annuel .vide{width:190px}
+.cal-annuel tbody th{font-weight:700;font-size:15px}
+.cal-annuel tbody th a{color:var(--encre);text-decoration:none}
+.cal-annuel tbody th a:hover{color:var(--vert);text-decoration:underline}
+.cal-annuel td{height:auto;padding:3px;vertical-align:middle}
+.cal-annuel td i{display:block;height:5px;border-radius:3px;margin:2px 0}
+.cal-annuel td i.abri{background:var(--c-abri)}.cal-annuel td i.place{background:var(--c-place)}.cal-annuel td i.plantation{background:var(--c-plantation)}.cal-annuel td i.recolte{background:var(--c-recolte)}
+.cal-annuel tbody tr:hover td{background:var(--feuille)}
+
+/* Cartes de plantes avec dessin (pages guides) */
+.grille-dessins{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.plante-d{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:14px 16px}
+.plante-d img{width:92px;height:69px}
+.plante-d h3{font-size:19px;margin:0 0 4px}
+.plante-d h3 a{color:inherit}
+.plante-d ul{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45}
+.plante-d li b{color:var(--vert)}
+.plante-d .astuce{grid-column:1/-1;font-size:14.5px;margin:2px 0 0;padding-top:10px;border-top:1px dashed var(--ligne)}
+.plante-d .infos{font-size:14px;color:var(--doux);margin:4px 0 0}
+
+/* Recherche dans les plantes */
+.recherche{position:relative;max-width:520px;margin:6px 0 0}
+.recherche input{width:100%;font:inherit;font-size:17px;padding:14px 18px 14px 48px;border-radius:999px;border:2px solid var(--ligne);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%232F6B3A' stroke-width='2.4'/%3E%3Cpath d='M16.5 16.5L21 21' stroke='%232F6B3A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 17px center/20px no-repeat;color:var(--encre)}
+.recherche input:focus{outline:none;border-color:var(--vert)}
+[hidden]{display:none!important}
+
+/* Guides en vedette (accueil) */
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:22px}
+.guides a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--encre);transition:transform .15s,box-shadow .15s}
+.guides a:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.guides .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--feuille);flex:none}
+.guides b{display:block;font-family:var(--titre);font-weight:600;font-size:19px;color:var(--vert);line-height:1.2}
+.guides span span{color:var(--doux);font-size:14.5px}
+@media (max-width:600px){
+  .frise{border-spacing:2px;padding:8px 6px;font-size:12.5px}
+  .frise .vide{width:84px}.cal-annuel .vide{width:104px}
+  .frise thead th{font-size:11.5px}
+  .frise td{height:22px;border-radius:5px}
+  .cal-annuel tbody th{font-size:13px}
+  .cal-annuel td{padding:2px 1px}.cal-annuel td i{height:4px;margin:1px 0}
+}
+
+/* Choix de la région (pages « Que planter en … ») */
+.choix-region{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;font-size:15px}
+.choix-region span{font-weight:800;color:var(--doux);margin-right:2px}
+.choix-region a,.choix-region b{border-radius:999px;padding:7px 14px;text-decoration:none}
+.choix-region a{background:#fff;border:1px solid var(--ligne);color:var(--encre)}
+.choix-region a:hover{border-color:var(--vert)}
+.choix-region b{background:var(--vert);color:#fff}
+.plante .alerte-climat{color:var(--peche-encre)}
+
+/* Pages par catégorie */
+.cartes-plantes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.carte-plante{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:10px 14px 10px 10px;text-decoration:none;color:var(--encre);transition:transform .15s,box-shadow .15s}
+.carte-plante:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.carte-plante img{width:96px;height:72px}
+.cp-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cp-txt b{font-family:var(--titre);font-weight:600;font-size:18px;color:var(--vert);line-height:1.15}
+.cp-txt small{color:var(--doux);font-weight:700;font-size:13px}
+.mini-frise{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:3px}
+.mini-frise>span{min-height:12px;background:var(--fond);border-radius:3px;padding:1px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.mini-frise i{display:block;height:3px;border-radius:2px}
+.mini-frise i.abri{background:var(--c-abri)}.mini-frise i.place{background:var(--c-place)}.mini-frise i.plantation{background:var(--c-plantation)}.mini-frise i.recolte{background:var(--c-recolte)}
+.voir-cat{font-family:var(--texte);font-size:15px;font-weight:800;margin-left:auto}
+.saison-tete{margin:22px 0 0;max-width:420px;border-radius:26px;overflow:hidden;box-shadow:var(--ombre)}
+.saison-tete img{width:100%;aspect-ratio:1/1;object-fit:cover}
+@media (max-width:480px){
+  .entete .cadre{gap:8px}
+  .marque{font-size:15px}
+  .nav .btn svg{display:none}
+  .nav .btn.petit{padding:8px 12px;font-size:13.5px}
+  .menu-btn{width:40px;height:40px;padding:0 10px;flex:none}
+  .menu-ouvert .nav .btn svg{display:inline}
+}
+.page-titre.avec-visuel{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:34px;align-items:center}
+.avec-visuel .saison-tete{margin:0}
+@media (max-width:820px){.page-titre.avec-visuel{grid-template-columns:1fr}.avec-visuel .saison-tete{max-width:340px}}
+
+/* Bien démarrer : étapes avec capture */
+.etapes{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:56px}
+.etape{display:grid;grid-template-columns:250px 1fr;gap:44px;align-items:center;max-width:900px}
+.etape:nth-child(even){margin-left:auto}
+.etape .tel{width:250px;border-width:8px;border-radius:34px}
+.etape h2{font-size:clamp(24px,3vw,30px);color:var(--encre)}
+.etape p{color:var(--doux);font-size:18px}
+.etape .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--vert);color:#fff;font-family:var(--titre);font-weight:600;font-size:22px;margin-bottom:12px}
+.astuce-etape{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:12px 16px;font-size:16px!important;color:var(--encre)!important}
+@media (max-width:700px){.etape{grid-template-columns:1fr;gap:22px}.etape .tel{width:min(230px,70%);margin:0 auto}.etape>div:last-child{text-align:left}}
+
+/* Curseur des saisons (accueil) */
+.curseur-saisons{max-width:680px;margin:0 auto}
+.cs-images{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--ombre);background:#fff;aspect-ratio:760/742}
+.cs-images img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-images img.cs-cache{opacity:0}
+.cs-nom{position:absolute;left:16px;top:16px;background:#fff;color:var(--vert-nuit);font-family:var(--titre);font-weight:600;border-radius:999px;padding:7px 18px;font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#cs-curseur{width:100%;margin:22px 0 6px;accent-color:var(--vert);height:28px;cursor:grab}
+#cs-curseur::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#9CCB6B,#E8B23A,#D9472B,#9DB6CF)}
+#cs-curseur::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--vert);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#cs-curseur::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#9CCB6B,#E8B23A,#D9472B,#9DB6CF)}
+#cs-curseur::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--vert)}
+#cs-curseur{-webkit-appearance:none;appearance:none;background:none}
+.cs-etiquettes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cs-etiquettes button{font:inherit;font-weight:800;font-size:15px;background:none;border:0;color:var(--doux);padding:6px 0;border-radius:999px;cursor:pointer}
+.cs-etiquettes button.actif{background:var(--vert);color:#fff}
+.cs-aide{text-align:center;color:var(--doux);font-size:15px;margin:10px 0 0}
+
+.fil span[aria-current]{opacity:1;margin:0;color:var(--doux)}
+.cal-annuel tbody th a{display:inline-block;padding:3px 0}

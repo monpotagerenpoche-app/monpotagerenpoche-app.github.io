@@ -1,0 +1,92 @@
+# Mon Potager en poche
+
+> Application Android gratuite, en français, pour organiser son potager : on dessine son potager en relief case par case (1 case = 50 × 50 cm), au jardin ou sur un balcon, on y place ses plantes, et l'appli indique chaque matin quoi arroser, récolter, entretenir ou protéger. Encyclopédie de 236 plantes (légumes, aromates, fleurs, petits fruits, arbres fruitiers), dates adaptées à 4 régions de climat (Nord et Est, Centre et Ouest, Sud, Montagne), météo locale et alertes gel ou chaleur. Sans compte : les données restent sur le téléphone. Disponible en France, en Belgique et en Suisse. Premium en achat unique, sans abonnement : sans publicité, plusieurs potagers, potager sur mesure, carnet de récoltes, bilan de fin de saison, mémoire des cases pour la rotation des cultures. Pas de version iPhone pour l'instant.
+
+- [Télécharger sur Google Play](https://play.google.com/store/apps/details?id=fr.monpotagerenpoche.app)
+- Contact : monpotagerenpoche.app@gmail.com
+
+## Conseils de jardinage (tirés de l'encyclopédie de l'appli, climat moyen Centre et Ouest)
+
+- [Calendrier du potager](https://monpotagerenpoche.app/conseils/calendrier-du-potager/) : semis, plantation et récolte des 236 plantes, mois par mois
+- [Au potager cette semaine](https://monpotagerenpoche.app/conseils/au-potager-cette-semaine/) : mise à jour chaque lundi
+- [Que planter en janvier](https://monpotagerenpoche.app/conseils/que-planter-en-janvier/)
+- [Que planter en février](https://monpotagerenpoche.app/conseils/que-planter-en-fevrier/)
+- [Que planter en mars](https://monpotagerenpoche.app/conseils/que-planter-en-mars/)
+- [Que planter en avril](https://monpotagerenpoche.app/conseils/que-planter-en-avril/)
+- [Que planter en mai](https://monpotagerenpoche.app/conseils/que-planter-en-mai/)
+- [Que planter en juin](https://monpotagerenpoche.app/conseils/que-planter-en-juin/)
+- [Que planter en juillet](https://monpotagerenpoche.app/conseils/que-planter-en-juillet/)
+- [Que planter en août](https://monpotagerenpoche.app/conseils/que-planter-en-aout/)
+- [Que planter en septembre](https://monpotagerenpoche.app/conseils/que-planter-en-septembre/)
+- [Que planter en octobre](https://monpotagerenpoche.app/conseils/que-planter-en-octobre/)
+- [Que planter en novembre](https://monpotagerenpoche.app/conseils/que-planter-en-novembre/)
+- [Que planter en décembre](https://monpotagerenpoche.app/conseils/que-planter-en-decembre/)
+- [Légumes faciles à cultiver](https://monpotagerenpoche.app/conseils/legumes-faciles/)
+- [Semis en intérieur](https://monpotagerenpoche.app/conseils/semis-en-interieur/)
+- [Plantes pour l'ombre et la mi-ombre](https://monpotagerenpoche.app/conseils/plantes-pour-l-ombre/)
+- [Rotation des cultures : familles de légumes](https://monpotagerenpoche.app/conseils/rotation-des-cultures/)
+- [Bons et mauvais voisins au potager](https://monpotagerenpoche.app/conseils/bons-et-mauvais-voisins/)
+- [Que planter au printemps](https://monpotagerenpoche.app/conseils/que-planter-au-printemps/)
+- [Que planter en été](https://monpotagerenpoche.app/conseils/que-planter-en-ete/)
+- [Que planter en automne](https://monpotagerenpoche.app/conseils/que-planter-en-automne/)
+- [Que planter en hiver](https://monpotagerenpoche.app/conseils/que-planter-en-hiver/)
+- Pages mensuelles par région (Nord et Est, Sud, Montagne) : https://monpotagerenpoche.app/conseils/que-planter-en-mars/sud/ (même forme pour chaque mois et chaque région)
+
+## L'appli
+
+- [Bien démarrer avec l'appli, pas à pas](https://monpotagerenpoche.app/bien-demarrer/)
+
+## Fiches de plantes
+
+- [Les 236 fiches](https://monpotagerenpoche.app/plantes/)
+- [Les légumes](https://monpotagerenpoche.app/plantes/legumes/)
+- [Les aromates](https://monpotagerenpoche.app/plantes/aromates/)
+- [Les fleurs](https://monpotagerenpoche.app/plantes/fleurs/)
+- [Les petits fruits](https://monpotagerenpoche.app/plantes/petits-fruits/)
+- [Les arbres fruitiers](https://monpotagerenpoche.app/plantes/arbres-fruitiers/)
+- [Tomate](https://monpotagerenpoche.app/plantes/tomate/)
+- [Courgette](https://monpotagerenpoche.app/plantes/courgette/)
+- [Haricot vert nain](https://monpotagerenpoche.app/plantes/haricot-vert-nain/)
+- [Laitue](https://monpotagerenpoche.app/plantes/laitue/)
+- [Carotte](https://monpotagerenpoche.app/plantes/carotte/)
+- [Radis](https://monpotagerenpoche.app/plantes/radis/)
+- [Pomme de terre](https://monpotagerenpoche.app/plantes/pomme-de-terre/)
+- [Tomate cerise](https://monpotagerenpoche.app/plantes/tomate-cerise/)
+- [Concombre](https://monpotagerenpoche.app/plantes/concombre/)
+- [Poivron](https://monpotagerenpoche.app/plantes/poivron/)
+- [Aubergine](https://monpotagerenpoche.app/plantes/aubergine/)
+- [Oignon](https://monpotagerenpoche.app/plantes/oignon/)
+- [Ail](https://monpotagerenpoche.app/plantes/ail/)
+- [Poireau](https://monpotagerenpoche.app/plantes/poireau/)
+- [Petit pois](https://monpotagerenpoche.app/plantes/petit-pois/)
+- [Betterave](https://monpotagerenpoche.app/plantes/betterave/)
+- [Épinard](https://monpotagerenpoche.app/plantes/epinard/)
+- [Fraisier](https://monpotagerenpoche.app/plantes/fraisier/)
+- [Chou pommé](https://monpotagerenpoche.app/plantes/chou-pomme/)
+- [Potimarron](https://monpotagerenpoche.app/plantes/potimarron/)
+- [Courge butternut](https://monpotagerenpoche.app/plantes/courge-butternut/)
+- [Melon](https://monpotagerenpoche.app/plantes/melon/)
+- [Échalote](https://monpotagerenpoche.app/plantes/echalote/)
+- [Navet](https://monpotagerenpoche.app/plantes/navet/)
+- [Blette](https://monpotagerenpoche.app/plantes/blette/)
+- [Mâche](https://monpotagerenpoche.app/plantes/mache/)
+- [Basilic](https://monpotagerenpoche.app/plantes/basilic/)
+- [Persil](https://monpotagerenpoche.app/plantes/persil/)
+- [Ciboulette](https://monpotagerenpoche.app/plantes/ciboulette/)
+- [Thym](https://monpotagerenpoche.app/plantes/thym/)
+- [Menthe](https://monpotagerenpoche.app/plantes/menthe/)
+- [Coriandre](https://monpotagerenpoche.app/plantes/coriandre/)
+- [Romarin](https://monpotagerenpoche.app/plantes/romarin/)
+- [Framboisier](https://monpotagerenpoche.app/plantes/framboisier/)
+- [Pommier](https://monpotagerenpoche.app/plantes/pommier/)
+- [Cerisier](https://monpotagerenpoche.app/plantes/cerisier/)
+- [Poirier](https://monpotagerenpoche.app/plantes/poirier/)
+- [Prunier](https://monpotagerenpoche.app/plantes/prunier/)
+- [Groseillier](https://monpotagerenpoche.app/plantes/groseillier/)
+- [Cassissier](https://monpotagerenpoche.app/plantes/cassissier/)
+
+## Informations
+
+- [Politique de confidentialité](https://monpotagerenpoche.app/confidentialite.html)
+- [Conditions d'utilisation](https://monpotagerenpoche.app/conditions.html)
+- [Mentions légales](https://monpotagerenpoche.app/mentions-legales.html)
