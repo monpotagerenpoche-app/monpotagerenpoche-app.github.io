@@ -35,6 +35,7 @@
 ## L'appli
 
 - [Bien démarrer avec l'appli, pas à pas](https://monpotagerenpoche.app/bien-demarrer/)
+- [Notre méthode : d'où viennent les fiches et comment les dates sont adaptées aux 4 régions](https://monpotagerenpoche.app/notre-methode/)
 
 ## Fiches de plantes
 

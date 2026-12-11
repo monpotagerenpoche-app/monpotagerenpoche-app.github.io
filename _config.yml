@@ -1,0 +1,4 @@
+# Réglages de GitHub Pages (Jekyll). Seul ajout : publier le dossier .well-known (security.txt),
+# que Jekyll ignore sinon. Les dossiers commençant par « _ » (dont _outils) restent non publiés.
+include:
+  - .well-known

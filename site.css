@@ -280,7 +280,7 @@ section{padding:90px 0}
 .frise .vide{width:150px;background:none}
 .frise td{height:26px;border-radius:7px;background:var(--fond)}
 .frise td.on.abri{background:var(--c-abri)}.frise td.on.place{background:var(--c-place)}.frise td.on.plantation{background:var(--c-plantation)}.frise td.on.recolte{background:var(--c-recolte)}
-.frise th.maintenant{color:var(--tomate)}
+.frise th.maintenant{color:#B5361C}
 .frise td.maintenant{box-shadow:0 0 0 2px var(--soleil)}
 .legende{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--doux);font-weight:700;margin:8px 0 18px}
 .legende span{display:inline-flex;align-items:center;gap:7px}
@@ -399,3 +399,40 @@ section{padding:90px 0}
 
 .fil span[aria-current]{opacity:1;margin:0;color:var(--doux)}
 .cal-annuel tbody th a{display:inline-block;padding:3px 0}
+/* Dates par région (fiches) */
+.table-regions{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden;font-size:.95rem}
+.table-regions th,.table-regions td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--ligne)}
+.table-regions thead th{background:var(--fond);font-weight:800;color:var(--encre);white-space:nowrap}
+.table-regions tbody th{font-weight:800;color:var(--encre);min-width:150px}
+.table-regions tbody th small{display:block;font-weight:400;color:var(--doux);font-size:.8rem;margin-top:2px}
+.table-regions tr:last-child th,.table-regions tr:last-child td{border-bottom:0}
+.table-regions td{min-width:120px}
+/* Message pour les visiteurs sur iPhone ou iPad (l'appli n'existe que sur Android) */
+.bandeau-ios{display:flex;align-items:flex-start;gap:12px;background:var(--bleu-pale);color:var(--bleu-encre);padding:10px 16px;font-size:.92rem;line-height:1.45;border-bottom:1px solid #cddbea}
+.bandeau-ios p{margin:0;flex:1;max-width:var(--large);margin-inline:auto}
+.bandeau-ios button{flex:none;background:none;border:0;font-size:1.4rem;line-height:1;color:inherit;cursor:pointer;padding:2px 6px;min-width:36px;min-height:36px}
+@media (max-width:640px){
+  .table-regions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .table-regions,.table-regions tbody,.table-regions tr,.table-regions th,.table-regions td{display:block;width:100%}
+  .table-regions tr{border-bottom:1px solid var(--ligne);padding:10px 0}
+  .table-regions tr:last-child{border-bottom:0}
+  .table-regions th,.table-regions td{border:0;padding:4px 16px;min-width:0}
+  .table-regions td{display:flex;justify-content:space-between;gap:12px}
+  .table-regions td::before{content:attr(data-label);font-weight:700;color:var(--doux)}
+}
+.regions-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.region-carte{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:16px 18px}
+.region-carte h3{margin:0 0 4px;font-family:var(--titre);font-size:1.15rem}
+.region-carte .decal{margin:0 0 6px;font-weight:700;color:var(--vert)}
+.region-carte .muted{margin:0;font-size:.88rem;line-height:1.45}
+/* Rappel court vers l'appli, en haut des pages longues */
+.rappel-appli{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--vert);border-radius:18px;padding:12px 16px;margin:18px 0 26px;box-shadow:0 8px 24px rgba(29,63,36,.07)}
+.rappel-appli img{flex:none;border-radius:12px}
+.rappel-appli p{margin:0;flex:1;font-size:.95rem;line-height:1.45}
+.rappel-appli .btn{flex:none;white-space:nowrap}
+@media (max-width:560px){.rappel-appli{flex-wrap:wrap}.rappel-appli p{flex-basis:calc(100% - 60px)}.rappel-appli .btn{width:100%;justify-content:center}}
+/* Les incontournables du mois */
+.essentiels{margin:4px 0 6px;padding:0}
+.essentiels h2{font-size:1.25rem;margin:0 0 10px}
+/* Lien « Aller au contenu » visible au clavier */
+.sr:focus,.sr:focus-visible{position:fixed;top:10px;left:10px;width:auto;height:auto;clip:auto;overflow:visible;z-index:100;background:#fff;color:var(--vert-fonce);padding:10px 16px;border-radius:12px;box-shadow:var(--ombre);white-space:normal}
